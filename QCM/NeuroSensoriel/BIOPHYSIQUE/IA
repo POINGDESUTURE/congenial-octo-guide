@@ -1,0 +1,790 @@
+Concernant la propagation et les caractéristiques fondamentales d'une onde sonore :
+A. l'onde sonore est une onde électromagnétique capable de se propager dans le vide.
+$B. elle correspond à une vibration des particules du milieu autour de leur position d'équilibre sans déplacement de matière à grande distance.
+$C. la fréquence et la période d'une onde sonore sont des grandeurs indépendantes du milieu traversé.
+D. la longueur d'onde est une caractéristique propre de la source et ne dépend pas du milieu.
+$E. la vitesse de propagation (célérité) est plus élevée dans les solides que dans les liquides et les gaz.
+
+Concernant la pression acoustique et la compressibilité du milieu :
+$A. la pression acoustique correspond à la variation de pression par rapport à la pression initiale du milieu.
+B. lorsque la pression acoustique est négative, on observe une compression du milieu.
+$C. le coefficient de compressibilité X caractérise la résistance du fluide à la compression.
+D. plus un milieu est compressible, plus sa célérité sonore est élevée.
+$E. l'air possède un coefficient de compressibilité très élevé par rapport à l'acier.
+
+Concernant la célérité d'une onde sonore :
+A. la célérité est indépendante de la masse volumique du milieu traversé.
+$B. la célérité de l'onde sonore augmente avec la température du milieu.
+C. dans la cochlée, l'onde sonore se déplace comme en champ libre.
+$D. la célérité diminue lorsque la compressibilité du milieu augmente.
+E. la célérité de l'onde sonore dans l'eau est d'environ 340 m/s à 1000 Hz.
+
+Concernant les propriétés de réflexion, réfraction et diffraction des ondes sonores :
+$A. lors du passage entre deux milieux d'impédances acoustiques très différentes, le taux de réflexion est proche de 100%.
+B. l'utilisation de gel en échographie vise à maximiser la réflexion totale entre la sonde et la peau.
+$C. le phénomène de diffraction se produit lorsque la longueur d'onde du son est de l'ordre de grandeur de la taille de l'obstacle.
+$D. la diffraction est particulièrement importante pour les sons de basses fréquences.
+E. les ultrasons se diffractent beaucoup plus facilement que les sons graves.
+
+Concernant la structure des sons et le timbre :
+$A. un son pur est caractérisé par une onde sinusoïdale et une fréquence unique.
+$B. les sons complexes musicaux sont des signaux périodiques composés d'une fréquence fondamentale et d'harmoniques.
+C. les harmoniques sont des multiples non entiers de la fréquence fondamentale.
+$D. le timbre est un paramètre subjectif lié à la structure complexe des sons et à l'analyse harmonique.
+E. l'audition monoaurale permet d'analyser à la fois le spectre d'amplitude et le spectre de phase.
+
+Au niveau de l'oreille externe :
+$A. elle comprend le pavillon et le conduit auditif externe.
+$B. le conduit auditif externe mesure environ 25 mm de longueur.
+C. l'amplification du signal sonore dans le conduit auditif externe produit un gain acoustique maximal pour les fréquences inférieures à 100 Hz.
+$D. l'effet d'amplification est maximal lorsque la source sonore est située dans l'axe du conduit du même côté.
+$E. les phénomènes de diffraction se produisant au niveau de l'oreille externe contribuent à la localisation de la source sonore.
+
+Concernant le rôle de l'oreille moyenne :
+A. l'oreille moyenne réalise une adaptation d'impédance entre le milieu liquidien externe et le milieu aérien de la cochlée.
+$B. l'amplification de pression assurée par les osselets repose sur la différence de surface entre le tympan et la fenêtre ovale.
+$C. l'effet de levier de la chaîne ossiculaire résulte d'un axe de rotation déporté vers la fenêtre ovale.
+$D. la pression au niveau de la fenêtre ovale est environ 18 à 20 fois supérieure à celle exercée sur le tympan.
+E. la chaîne des osselets augmente l'amplitude du mouvement pour faciliter la transmission dans le liquide.
+
+Concernant la structure anatomique de la cochlée :
+$A. la cochlée est un tube osseux creux enroulé sur environ 2 tours et demi à 2 tours 3/4 de spire.
+$B. la membrane de Reissner et la membrane basilaire délimitent trois compartiments dans la cochlée.
+C. la rampe vestibulaire et la rampe tympanique contiennent de l'endolymphe riche en potassium.
+$D. le canal cochléaire contient de l'endolymphe et abrite l'organe de Corti.
+E. la fenêtre ovale se situe à l'extrémité inférieure de la rampe tympanique.
+
+Concernant la structure de l'organe de Corti :
+$A. l'organe de Corti repose directement sur la membrane basilaire.
+$B. les stéréocils des cellules ciliées externes sont ancrés dans la membrane tectoriale.
+C. les cellules ciliées internes et externes sont en contact direct sans espace les séparant.
+$D. le tunnel de Corti sépare les cellules ciliées internes des cellules ciliées externes.
+E. les cellules ciliées de l'organe de Corti reposent sur la membrane tectoriale.
+
+Concernant la phase liquidienne du fonctionnement cochléaire :
+$A. la transmission de l'onde de pression dépend de la présence des fenêtres ovale et ronde.
+$B. la membrane basilaire est rigide et étroite à la base de la cochlée.
+C. la membrane basilaire est étroite et rigide au niveau de l'apex.
+$D. la base de la membrane basilaire vibre préférentiellement pour des sons de hautes fréquences.
+$E. la morphologie variable de la membrane basilaire permet d'effectuer une analyse de Fourier spectrale.
+
+Concernant la phase membranaire au niveau cochléaire :
+$A. la vibration de la membrane basilaire induit un décalage de mouvement par rapport à la membrane tectoriale.
+$B. ce décalage crée des forces de cisaillement au niveau des stéréocils.
+C. les cils des cellules ciliées internes sont directement solidaires de la membrane basilaire.
+$D. le mouvement de bascule des stéréocils est provoqué par le déplacement relatif des membranes.
+E. la phase membranaire précède la phase liquidienne lors de la propagation de l'onde dans la cochlée.
+
+Concernant les potentiels électriques générés dans la cochlée :
+$A. le potentiel microphonique cochléaire est un signal électrique alternatif synchrone du stimulus sonore.
+$B. les cellules ciliées externes sont les principales génératrices du potentiel microphonique à faible intensité.
+C. pour les signaux de forte puissance, la réponse des cellules ciliées reste strictly linéaire sans distorsion.
+$D. les cellules ciliées internes interviennent préférentiellement pour des signaux de plus forte intensité.
+E. le potentiel de sommation est généré exclusivement par les fibres nerveuses efférentes du nerf vestibulaire.
+
+Concernant le cheminement des voies auditives centrales :
+$A. le message nerveux gagne d'abord les noyaux cochléaires du tronc cérébral par le nerf cochléaire.
+$B. les relais du tronc cérébral comprennent le complexe olivaire supérieur et le lemnisque latéral.
+$C. le colliculus inférieur (ou tubercule quadrijumeau postérieur) constitue un relais mésencéphalique.
+$D. le corps genouillé médian du thalamus transmet les informations au cortex auditif primaire.
+E. les voies auditives projettent directement sur le cortex visuel primaire au niveau de la scissure calcarine.
+
+Concernant la succession des étapes du message auditif dans l'oreille :
+A. l'onde sonore passe dans l'ordre par la fenêtre ronde, la chaîne des osselets, puis le tympan.
+$B. la phase liquidienne précède la phase membranaire dans la cochlée.
+$C. la phase membranaire induit la flexion des cils qui déclenche la phase cellulaire.
+D. l'endolymphe du canal cochléaire s'écoule directement dans la caisse du tympan.
+$E. la transduction mécano-électrique aboutit à la génération de potentiels d'action sur le nerf auditif (VIII).
+
+Concernant la classification des surdités :
+$A. une surdité de transmission pure est liée à un dysfonctionnement de l'oreille externe et/ou de l'oreille moyenne.
+B. une surdité de perception pure résulte d'une lésion située exclusivement au niveau du tympan.
+$C. une surdité de perception pure peut résulter d'une atteinte cochléaire ou du nerf auditif (VIII).
+$D. les surdités mixtes associent une atteinte des mécanismes de transmission et de perception.
+E. un bouchon de cérumen dans le conduit auditif externe provoque une surdité de perception pure.
+
+Concernant les modes de conduction sonore lors des explorations :
+$A. la conduction aérienne (CA) explore la totalité de la chaîne auditive (transmission et perception).
+$B. la conduction osseuse (CO) permet d'explorer spécifiquement l'appareil de perception en court-circuitant l'oreille externe et moyenne.
+C. le vibreur pour la conduction osseuse est placé à 2 cm devant le pavillon de l'oreille.
+D. l'exploration en conduction osseuse permet d'isoler un dysfonctionnement du tympan.
+$E. chez un sujet normal, la conduction aérienne est mieux perçue que la conduction osseuse.
+
+Concernant le test de Weber en acoumétrie instrumentale :
+$A. il s'effectue en posant un diapason en vibration au milieu du front.
+B. chez un sujet sain, le son est perçu de manière nettement latéralisée.
+$C. en cas de surdité de transmission unilatérale, le son est latéralisé du côté malade.
+$D. la latéralisation du côté malade dans la surdité de transmission est due à un effet de caisse de résonance.
+$E. en cas de surdité de perception unilatérale, le son est latéralisé du côté sain.
+
+Concernant l'audiométrie tonale liminaire :
+$A. elle utilise des sons purs de fréquences variées explorées d'octave en octave.
+$B. elle permet d'établir la courbe des seuils absolus et de déterminer la perte en dB par rapport à un sujet normal.
+$C. l'examen est réalisé séparément pour la conduction aérienne et la conduction osseuse.
+D. chez un sujet normal, l'audiogramme montre une perte de 60 dB pour les fréquences moyennes.
+$E. les résultats sont présentés avec les décibels de perte en ordonnée orientés vers le bas.
+
+Concernant les autres types d'audiométrie :
+$A. l'audiométrie supraliminaire recherche les distorsions des sensations sonores.
+$B. l'audiométrie supraliminaire étudie la diminution du seuil douloureux.
+C. l'audiométrie vocale utilise exclusivement des sons purs sinusoïdaux étalonnés.
+$D. l'audiométrie vocale évalue l'intelligibilité de phonèmes, mots ou phrases à différentes intensités.
+E. l'audiométrie supraliminaire sert uniquement à mesurer la compliance du tympan sous pression.
+
+Concernant les explorations objectives de l'oreille moyenne :
+$A. la tympanométrie mesure la compliance (élasticité) du tympan en fonction de variations de pression.
+$B. un tympanogramme normal (type A) présente une courbe centrée autour de la pression atmosphérique.
+C. un tympanogramme plat (type B) témoigne d'une hypermobilité majeure de la chaîne des osselets.
+$D. l'impédancemétrie évalue la contraction réflexe du muscle strapédien lors d'une stimulation sonore.
+E. le réflexe strapédien a pour rôle d'amplifier les sons de très faible intensité.
+
+Concernant l'électrocochléogramme et les potentiels évoqués auditifs (PEA) :
+$A. l'électrocochléogramme enregistre le potentiel d'action global du nerf auditif via une électrode posée près de la fenêtre ronde.
+B. l'enregistrement de l'électrocochléogramme est une méthode totalement non invasive réalisée en consultation de routine sans anesthésie.
+$C. les potentiels évoqués auditifs diffus (PEA) sont enregistrés directement sur le cuir chevelu grâce à une technique de moyennage.
+$D. un allongement des latences de conduction sur les PEA peut évoquer la présence d'un neurinome de l'acoustique.
+E. la présence de PEA normaux indique une altération sévère du tympan et des osselets.
+
+Sur un audiogramme tonal chez un patient atteint d'une surdité de transmission unilatérale droite :
+$A. la courbe en conduction aérienne de l'oreille droite est anormale avec une perte de décibels.
+$B. la courbe en conduction osseuse de l'oreille droite reste normale.
+$C. les décibels de perte en conduction aérienne touchent préférentiellement les fréquences graves.
+D. la courbe en conduction aérienne de l'oreille gauche est fortement altérée.
+$E. la courbe en conduction osseuse de l'oreille gauche est strictly normale.
+
+Concernant la surdité de perception et la presbyacousie :
+$A. la surdité de perception altère de façon conjointe la conduction aérienne et la conduction osseuse.
+$B. les pertes auditives touchent préférentiellement les fréquences aiguës.
+$C. la presbyacousie est un phénomène dégénératif lié à l'âge atteignant les cellules ciliées de la cochlée.
+$D. au niveau de la cochlée, la presbyacousie correspond principalement à la perte des cellules ciliées de la base.
+E. chez un sujet atteint de presbyacousie unilatérale droite, le test de Weber est latéralisé du côté droit.
+
+En optique géométrique :
+$A. il est dit qu'un système optique est stigmate si tous les rayons lumineux issus d'un point A convergent en un point A' après sa traversée
+B. l'approximation de Gauss nécessite de travailler avec de larges faisceaux et de grands angles d'incidence
+C. la vergence C d'une lentille mince s'exprime en dioptries et vaut (1 - n) / R
+D. les lentilles concaves sont plus épaisses au centre qu'aux bords et ont des propriétés convergentes
+E. la période d'une onde lumineuse dépend du milieu traversé
+
+En optique :
+$A. la vitesse de propagation de la lumière dépend du milieu traversé
+B. la longueur d'onde d'une onde lumineuse est indépendante du milieu traversé
+$C. les rayons ultraviolets sont des ondes électromagnétiques plus énergétiques que la lumière visible
+$D. les rayons infrarouges sont des ondes électromagnétiques de fréquence inférieure à celle du domaine du visible
+E. l'indice de réfraction n d'un milieu transparent est un nombre sans dimension toujours inférieur à 1
+
+Concernant la dioptrique oculaire :
+$A. l'œil comprend 4 dioptres successifs centrés
+B. le dioptre cornéen postérieur est le plus puissant des dioptres oculaires
+$C. la cornée peut être assimilée à une lentille plan-convexe convergente de puissance égale à + 42 dioptries
+$D. le cristallin non accommodé est assimilé à une lentille biconvexe convergente de puissance basale de + 18 dioptries
+E. la puissance totale de l'œil est égale à la somme exacte des puissances des 4 dioptres car leurs sommets sont confondus
+
+Concernant l'œil réduit de Listing :
+$A. il assimile l'œil à une seule lentille convergente de puissance 60 ± 3 dioptries
+B. son indice de réfraction moyen est considéré comme égal à 1,000
+$C. le rayon de courbure du dioptre est de 5,6 mm
+$D. son foyer image F' est situé à 23 mm du sommet S
+E. les distances séparant le sommet S des foyers objet F et image F' sont rigoureusement égales
+
+Concernant les conditions de vision normale :
+$A. dans un œil emmétrope, l'image d'un objet ponctuel situé à l'infini se forme sur la rétine
+$B. le punctum remotum correspond au point de l'axe optique conjugué du plan de la rétine pour l'œil au repos
+C. dans un œil emmétrope, le punctum remotum se trouve à 7-33 cm en avant de l'œil
+$D. le punctum proximum est le point de l'axe optique conjugué de la rétine pour l'œil accommodant au maximum
+E. si la puissance de l'œil était fixe, l'image d'un objet rapproché se formerait en avant de la rétine
+
+Concernant l'accommodation :
+$A. elle repose sur une augmentation réflexe de la puissance dioptrique du cristallin
+B. elle s'accompagne d'une augmentation réflexe du diamètre pupillaire (mydriase)
+C. elle résulte de la décontraction des muscles ciliaires entraînant une augmentation des rayons de courbure du cristallin
+D. l'amplitude d'accommodation A se calcule par la formule A = PP - PR
+E. chez un sujet jeune emmétrope, l'amplitude d'accommodation est nulle
+
+Au niveau du globe oculaire :
+$A. la fovéa est située sur l'axe visuel de l'œil
+B. l'axe optique géométrique et l'axe visuel sont parfaitement superposés
+$C. l'humeur aqueuse est située dans la chambre antérieure en avant du cristallin
+$D. le cristallin est relié aux procès ciliaires par le ligament suspenseur de la zonule
+E. la fovéa est traversée par de volumineux vaisseaux sanguins rétiniens
+
+Lors des examens d'acuité visuelle :
+$A. si l'acuité visuelle est améliorée par un trou sténopéique, le défaut est d'origine dioptrique
+B. si l'acuité visuelle n'est pas améliorée par un trou sténopéique, il s'agit obligatoirement d'une amétropie sphérique
+$C. l'élément déterminant de la valeur de l'acuité visuelle mesurée est le diamètre apparent du détail caractéristique de l'optotype
+$D. en vision de loin, la distance optotype-œil standard doit être de 5 mètres
+E. il existe une relation strictly linéaire entre l'acuité visuelle en dixièmes et le degré de myopie en dioptries
+
+En optique oculaire :
+$A. la symétrie de révolution sphérique des dioptres oculaires permet le stigmatisme de l'œil
+B. en cas de perte du stigmatisme, l'image rétinienne d'un point reste un point parfaitement net
+$C. l'astigmatisme est l'anomalie résultant d'un défaut de sphéricité du dioptre oculaire
+D. l'œil humain réalise un stigmatisme rigoureux pour tous les faisceaux très larges et très inclinés
+E. dans un système optique stigmate, l'image formée subit de fortes déformations géométriques
+
+Concernant les amétropies sphériques :
+$A. elles traduisent une discordance entre la puissance dioptrique de l'œil et la position de la rétine
+B. le conjugué de la rétine d'un œil emmétrope au repos est situé à une distance finie en avant de l'œil
+$C. le conjugué de la rétine d'un œil myope au repos est un point réel situé en avant de l'œil
+$D. le conjugué de la rétine d'un œil hypermétrope au repos est un point virtuel situé en arrière de l'œil
+E. l'amétropie sphérique est due à une perte totale de la sphéricité du dioptre cornéen
+
+Concernant la myopie :
+$A. l'œil est trop convergent pour sa longueur
+$B. l'image d'un objet se trouvant à l'infini se forme en avant de la rétine
+C. la myopie de courbure est liée à une diminution de la courbure du cristallin ou de la cornée
+D. la myopie axile apparaît lors de la croissance par diminution de la longueur axiale de l'œil
+E. la myopie d'indice est causée par une diminution de l'indice de réfraction du cristallin
+
+Dans la myopie :
+$A. la vision est floue au-delà du punctum remotum, générant une gêne en vision de loin
+$B. le punctum proximum est rapproché de l'œil, rendant la vision de près très performante
+$C. le degré de myopie est une valeur négative exprimée par 1/PR (avec PR en mètres)
+D. un sujet dont le punctum remotum est situé à 0,5 m en avant de l'œil présente une myopie de -0,5 dioptrie
+E. la myopie maligne se stabilise systématiquement à la puberté avec une anomalie inférieure à 1 dioptrie
+
+Concernant l'hypermétropie :
+$A. l'œil n'est pas assez convergent pour sa longueur
+$B. le punctum remotum est virtuel, situé en arrière de l'œil à une distance finie
+$C. en général, un sujet hypermétrope n'est pas gêné en vision de loin car il accommode
+D. le punctum proximum de l'hypermétrope est plus rapproché de l'œil que celui d'un sujet emmétrope
+$E. l'hypermétrope devient presbyte plus tôt qu'un sujet emmétrope
+
+Concernant la correction des amétropies sphériques :
+$A. la myopie est corrigée par des lentilles divergentes
+$B. l'hypermétropie est corrigée par des lentilles convergentes
+$C. pour corriger la myopie, le foyer image F' de la lentille doit coïncider avec le punctum remotum de l'œil
+D. la puissance de correction d'un verre de lunette placé à 2 cm est strictement identique à celle d'une lentille de contact
+E. l'enfilage d'une aiguille par un sujet myope est rendu plus difficile s'il retire ses lunettes divergentes
+
+Concernant la presbytie :
+$A. elle est causée par le vieillissement du cristallin qui perd de sa plasticité
+$B. elle se traduit par une diminution progressive de l'amplitude d'accommodation
+C. elle entraîne un rapprochement progressif du punctum proximum vers l'œil
+D. elle modifie précocement la position du punctum remotum
+E. on parle de presbytie lorsque l'amplitude d'accommodation augmente au-dessus de 15 dioptries
+
+Concernant la prise en charge de la presbytie :
+$A. la baisse de l'amplitude d'accommodation gêne l'hypermétrope plus tôt que le sujet emmétrope
+$B. la myopie a tendance à retarder la gêne liée à la presbytie
+$C. les verres correcteurs de la presbytie sont des verres convergents
+D. la presbytie guérit définitivement la myopie chez le sujet âgé
+$E. la correction de la presbytie s'effectue sur la partie inférieure des verres progressifs ou double foyer
+
+Concernant l'astigmatisme :
+$A. il s'agit d'une forme d'amétropie dans laquelle l'image d'un point n'est plus un point net
+$B. ce trouble est lié à un défaut de sphéricité du dioptre oculaire
+$C. dans l'astigmatisme régulier, la réfraction inégale dans deux méridiens principaux crée deux focales perpendiculaires
+D. l'astigmatisme irrégulier donne deux focales linéaires parfaitement perpendiculaires
+E. le degré d'astigmatisme est défini par la somme dioptrique des deux méridiens principaux
+
+Concernant la correction de l'astigmatisme :
+$A. elle consiste à fusionner les deux focales en un point situé sur la rétine
+$B. elle peut utiliser des lentilles combinant des puissances sphériques et cylindriques
+C. l'utilisation de verres sphériques simples permet de corriger l'astigmatisme sans déformer l'image
+$D. l'astigmatisme peut être corrigé par une chirurgie cornéenne
+E. l'astigmatisme ne peut jamais s'associer à une myopie chez un même patient
+
+Un sujet myope a son punctum remotum situé à 0,5 mètre en avant de l'œil :
+A. son degré de myopie est de -0,5 dioptrie
+$B. son degré de myopie est de -2 dioptries
+C. sa vision de loin est nette sans correction jusqu'à 5 mètres
+D. il doit porter des verres convergents de +2 dioptries pour voir nettement à l'infini
+E. avec sa correction divergente de -2 dioptries, son punctum remotum reste fixé à 0,5 m
+
+Un sujet de 60 ans présente une myopie de -2 dioptries et une presbytie :
+A. son punctum remotum sans verre correcteur est situé à l'infini
+$B. son punctum remotum sans verre correcteur est situé à 0,5 m en avant de l'œil
+$C. son amplitude d'accommodation est diminuée par rapport à un sujet jeune
+$D. il doit mettre des verres divergents pour corriger sa myopie et convergents pour sa presbytie
+E. sa presbytie a été totalement annulée par la myopie sans affecter sa vision de près
+
+Concernant la dualité du système visuel et ses domaines de fonctionnement :
+$A. le domaine photopique s'étend pour des luminances supérieures à 10 cd·m⁻²
+$B. la vision photopique fait intervenir les cônes, permet la perception des couleurs et offre une haute acuité visuelle
+$C. le domaine scotopique s'étend pour des luminances inférieures à 10⁻³ cd·m⁻²
+D. les bâtonnets permettent une grande acuité visuelle et la perception des couleurs en vision nocturne
+E. le domaine mésopique fait intervenir exclusivement les bâtonnets
+
+Concernant le coefficient d'efficacité lumineuse relative spectrale (ou coefficient de visibilité) :
+$A. il s'agit du facteur permettant de calculer la correspondance entre unités radiométriques et photométriques
+$B. il est mesuré expérimentalement à l'aide d'un test de papillotement à une fréquence de 20 Hz
+$C. en condition photopique, le maximum de sensibilité des cônes est centré sur 555 nm
+$D. en condition scotopique, le pic de sensibilité des bâtonnets se déplace vers 510 nm
+E. sa valeur maximale est égale à 100
+
+Concernant la répartition des photorécepteurs sur la rétine :
+$A. au niveau du centre optique (fovéa), la densité de cônes est maximale
+B. la densité de bâtonnets est maximale au centre de la fovéa
+$C. la papille correspond à la sortie du nerf optique et forme une tache aveugle sans photorécepteurs
+$D. la rétine contient environ 6 millions de cônes (5%) et 120 millions de bâtonnets (95%)
+E. en vision scotopique nocturne, l'acuité visuelle est optimale en fixant l'objet directement avec le centre de la fovéa
+
+Concernant la structure des photorécepteurs et leurs pigments :
+$A. le segment externe des bâtonnets contient plus de disques que celui des cônes
+$B. la sensibilité des bâtonnets en condition scotopique est environ 1000 fois supérieure à celle des cônes
+$C. la rhodopsine des bâtonnets est constituée d'opsine et de 11-cis-rétinal
+$D. les cônes possèdent trois photopigments distincts : cyanolabe (S), chlorolabe (M) et érythrolabe (L)
+E. le rétinal est un composé dérivé de la vitamine C
+
+Concernant les mécanismes de la phototransduction rétinienne :
+$A. le photorécepteur est le siège d'un courant d'obscurité lié à l'ouverture des canaux sodiques
+$B. l'absorption d'un photon provoque l'isomérisation du 11-cis-rétinal en tout-trans-rétinal
+$C. l'activation de la rhodopsine entraîne la stimulation de la transducine puis de la phosphodiestérase dégradant le GMPc
+$D. la chute de concentration du GMPc provoque la fermeture des canaux sodiques et l'hyperpolarisation de la membrane
+E. l'exposition à la lumière augmente la libération synaptique de glutamate dans la fente synaptique
+
+Concernant les caractéristiques électriques des cellules rétiniennes :
+$A. le potentiel de membrane des photorécepteurs est le siège de variations graduées
+$B. les cellules bipolaires ne génèrent pas de potentiels d'action
+$C. la variation de potentiel de membrane d'un bâtonnet suite à l'absorption d'un photon est environ 100 fois plus élevée que celle d'un cône
+$D. les cellules ganglionnaires émettent des potentiels d'action conduits le long de leurs axones
+E. les photorécepteurs sont des neurones typiques générant des potentiels d'action au repos
+
+Concernant l'extraction du contraste de luminance dans la rétine :
+$A. les cellules bipolaires ON sont dépolarisées (activées) à la lumière
+$B. les cellules bipolaires OFF sont dépolarisées (activées) à l'obscurité
+$C. le glutamate inhibe les cellules bipolaires ON via des récepteurs métabotropiques
+$D. les cellules horizontales permettent l'antagonisme centre/périphérie des champs récepteurs
+E. les cellules ganglionnaires véhiculent une information d'intensité lumineuse absolue sans tenir compte du contraste
+
+Concernant les types de cellules ganglionnaires rétiniennes :
+$A. les cellules de type P (parvocellulaires) représentent environ 90 % des cellules ganglionnaires
+$B. les cellules P ont un champ récepteur étroit, une décharge tonique et sont sensibles à la longueur d'onde (couleurs)
+$C. les cellules de type M (magnocellulaires) ont un champ récepteur étendu et une vitesse de conduction axonale plus rapide
+$D. les cellules M sont sensibles à la luminance et spécialisées dans la détection du mouvement
+E. les cellules P sont totalement absentes de la fovéa
+
+Concernant le ganglion (corps) géniculé latéral (CGL) :
+$A. la structure du CGL reçoit des afférences binoculaires en provenance des deux yeux
+B. chaque neurone isolé du CGL réalise une intégration binoculaire de l'information visuelle
+$C. le CGL est le siège d'une organisation rétinotopique
+$D. le CGL est constitué de couches distinctes pour les voies P, M et non P non M (K)
+$E. le champ récepteur des neurones du CGL présente la même géométrie à symétrie circulaire que celui des cellules ganglionnaires
+
+Concernant le cortex visuel primaire V1 et le traitement de l'image :
+$A. les axones issus du CGL se projettent dans la couche IVc du cortex strié de façon monoculaire
+$B. les neurones des zones inter-tâches ont des champs récepteurs allongés ("pinceaux lumineux") présentant une sélectivité d'orientation
+$C. les zones de tâches (blobs) révélées par la cytochrome oxydase sont dédiées à l'analyse des couleurs
+$D. le canal M se projette vers le cortex pariétal postérieur ("voie du Où") spécialisé dans l'analyse du mouvement
+E. la voie magnocellulaire M est la voie d'analyse fine de la forme et de la couleur des objets fixes
+
+Concernant la propagation et les caractéristiques fondamentales d'une onde sonore :
+A. l'onde sonore est une onde électromagnétique capable de se propager dans le vide
+$B. elle correspond à une vibration des particules du milieu sans déplacement global de matière à grande distance
+C. la fréquence et la période d'une onde sonore dépendent de la densité du milieu traversé
+D. la longueur d'onde et la célérité d'un son restent strictement inchangées lors du passage de l'air à l'eau
+E. la célérité du son diminue lorsque la température du milieu de propagation augmente
+
+Concernant le niveau d'intensité sonore et la superposition de sources :
+A. deux sources sonores identiques émettant chacune 10 dB produisent ensemble un niveau sonore de 20 dB
+$B. la superposition de deux sources sonores incohérentes de même intensité augmente le niveau sonore de +3 dB
+$C. deux moteurs produisant chacun 60 dB génèrent conjointement un niveau sonore de 63 dB
+D. le niveau sonore en décibels est une grandeur linéaire directement proportionnelle à la puissance acoustique
+E. le doublement de l'intensité acoustique d'un son entraîne un doublement de son niveau d'intensité exprimé en dB
+
+Concernant l'impédance acoustique des milieux :
+$A. l'impédance acoustique Z d'un milieu caractérise sa résistance opposée à la mise en vibration de ses particules
+B. l'air possède une impédance acoustique très élevée alors que l'eau a une impédance acoustique très faible
+$C. l'eau pure possède une impédance acoustique nettement supérieure à celle de l'air
+D. plus l'impédance acoustique d'un milieu est faible, plus la variation de pression nécessaire au déplacement des particules est grande
+$E. l'impédance acoustique s'exprime en kg·m⁻²·s⁻¹
+
+Concernant les paramètres de l'onde sonore ou lumineuse :
+$A. la fréquence d'une onde dépend exclusivement des caractéristiques de la source émettrice
+B. la période d'une onde varie en fonction de l'indice de réfraction ou de la densité du milieu traversé
+$C. la longueur d'onde λ est modifiée lors du changement de milieu de propagation car la vitesse de l'onde varie
+D. la fréquence d'un son pur augmente lorsque celui-ci pénètre dans un milieu plus dense
+$E. la célérité d'une onde dépend des propriétés physiques du milieu traversé
+
+Concernant les unités de sensation et de mesure acoustiques :
+$A. le décibel est une unité physique objective mesurant le niveau d'intensité sonore
+B. le phone et le décibel ont des valeurs identiques quelle que soit la fréquence du son pur étudié
+$C. le phone est une unité subjective caractérisant le niveau de sensation sonore (sonie)
+$D. pour un son pur de fréquence égale à 1000 Hz, un niveau d'intensité de n dB correspond exactement à une sonie de n phones
+E. le seuil d'audibilité exprimé en dB est strictement identique pour un son de 20 Hz et un son de 1000 Hz
+
+Concernant le masquage acoustique et la fatigue auditive :
+A. l'effet de masque est minimal lorsque deux fréquences sonores sont très proches
+$B. un son de fréquence grave possède un pouvoir masquant plus important sur un son plus aigu que l'inverse
+C. un son aigu masque préférentiellement et plus efficacement un son de fréquence grave
+D. la fatigue auditive se manifeste par une baisse de sensibilité maximale pour les fréquences nettement inférieures au son d'exposition
+E. l'effet de masque n'existe qu'entre sons de fréquences distantes d'au moins 5 octaves
+
+Concernant le rôle d'adaptateur d'impédance de l'oreille moyenne :
+A. l'oreille moyenne adapte l'impédance en faisant passer le son d'un liquide à haute impédance vers l'air à faible impédance
+$B. l'adaptation d'impédance évite la réflexion presque totale de l'onde sonore à l'interface air-liquide
+$C. l'amplification de pression dans l'oreille moyenne repose principalement sur le rapport élevé entre la surface du tympan et celle de la fenêtre ovale
+$D. l'effet de levier de la chaîne des osselets participe à l'augmentation de la pression transmise au liquide cochléaire
+E. sans l'oreille moyenne, la quasi-totalité de l'énergie acoustique serait transmise au liquide sans aucune perte par réflexion
+
+Concernant la tonotopie de la membrane basilaire :
+A. les sons de hautes fréquences font vibrer préférentiellement l'apex de la membrane basilaire
+$B. la base de la membrane basilaire est étroite et rigide, vibrant préférentiellement pour les hautes fréquences
+$C. l'apex de la membrane basilaire est large et souple, répondant préférentiellement aux sons de basses fréquences
+D. la membrane basilaire possède une structure homogène sur toute sa longueur, sans variation de rigidité
+$E. la tonotopie cochléaire permet une analyse spectrale des fréquences dès la phase liquidienne et membranaire
+
+Concernant le stigmatisme et les conditions de Gauss :
+$A. un système optique est dit stigmate si l'image d'un point objet est un point image unique
+$B. les conditions d'approximation de Gauss nécessitent de travailler avec des objets de petite taille situés très près de l'axe optique
+$C. l'approximation de Gauss impose l'utilisation de faisceaux lumineux étroits et peu inclinés par rapport à l'axe
+D. l'ouverture maximale de la pupille favorise un stigmatisme rigoureux pour tous les rayons périphériques
+E. dans le cadre de l'approximation de Gauss, les angles d'incidence sont suffisamment grands pour que sin(θ) soit très différent de θ
+
+Concernant la dioptrique oculaire et les modèles simplifiés :
+A. l'œil réduit de Listing est un modèle optique simplifiant l'œil à une seule lentille convergente de puissance égale à +42 dioptries
+$B. la puissance basale totale de l'œil réduit de Listing est égale à 60 ± 3 dioptries au repos
+$C. la cornée seule constitue le dioptre le plus puissant de l'œil avec une puissance d'environ +42 dioptries
+D. le cristallin au repos apporte la majorité de la puissance réfractive totale de l'œil, soit environ +48 dioptries
+$E. dans le modèle de Listing, l'indice de réfraction moyen retenu pour le milieu intérieur est de 1,336
+
+Concernant la vision de près chez le sujet myope :
+A. chez le sujet myope au repos, le punctum remotum est situé à l'infini
+B. le sujet myope présente une gêne majeure en vision de près sans verre correcteur
+C. retirer ses verres divergents rend la vision de près floue et très difficile pour un sujet myope
+$D. pour effectuer un travail de précision de près comme enfiler une aiguille, le myope gagne en confort en retirant ses lunettes correctrices
+E. le degré de myopie s'exprime par l'inverse de la distance du punctum proximum exprimée en mètres
+
+Concernant l'interaction entre les amétropies et la presbytie :
+$A. la presbytie est un phénomène physiologique lié au vieillissement du cristallin et à la perte de son élasticité
+$B. la gêne liée à la presbytie apparaît plus précocement chez le sujet hypermétrope car son punctum proximum est déjà éloigné
+$C. la myopie a tendance à retarder la gêne fonctionnelle occasionnée par la presbytie en vision de près
+D. la presbytie guérit définitivement la myopie en ramenant le punctum remotum du sujet à l'infini
+E. un sujet hypermétrope non corrigé voit parfaitement de près sans avoir besoin d'accommoder
+
+Concernant la mesure du coefficient d'efficacité lumineuse relative spectrale V(λ) :
+A. le coefficient V(λ) est calculé exclusivement en conditions d'obscurité totale sans lumière de référence
+B. la détermination expérimentale de V(λ) utilise un test de papillotement réalisé à une fréquence de 100 Hz
+$C. le test de papillotement (flicker test) s'effectue obligatoirement à la fréquence spécifique de 20 Hz
+D. en vision photopique, le pic de sensibilité spectrale des cônes se situe à 400 nm
+E. en vision scotopique, le maximum d'efficacité lumineuse relative se déplace vers le rouge à 700 nm
+
+Concernant le courant d'obscurité et la phototransduction des photorécepteurs :
+$A. à l'obscurité, les canaux sodiques des photorécepteurs sont ouverts, maintenant un courant d'obscurité et une dépolarisation
+$B. le photorécepteur au repos (à l'obscurité) libère une quantité importante de glutamate dans la fente synaptique
+C. l'exposition à la lumière entraîne l'ouverture de canaux sodiques supplémentaires et une dépolarisation accrue
+$D. l'interaction avec la lumière provoque la fermeture des canaux sodiques, entraînant une hyperpolarisation de la membrane
+$E. l'hyperpolarisation induite par la lumière réduit la libération de glutamate synaptique
+
+Concernant le traitement de l'information au niveau du Corps Géniculé Latéral (CGL) :
+A. le CGL reçoit des afférences provenant exclusivement de l'œil ipsilatéral
+B. au niveau du CGL, chaque neurone individuel réalise une intégration binoculaire précoce
+$C. le CGL est constitué de couches distinctes séparant les afférences ipsilatérales et controlatérales
+$D. l'intégration visuelle au niveau de chaque neurone du CGL reste strictement monoculaire
+E. les champs récepteurs des neurones du CGL perdent toute opposition centre-périphérie
+
+Concernant l'organisation du cortex visuel primaire V1 :
+$A. les neurones de la couche IVc du cortex visuel primaire (V1) sont strictement monoculaires
+B. l'expérience d'autoradiographie à la proline montre un marquage uniforme continu dans la couche IVc
+$C. la structure en "rayures de zèbre" de la couche IVc témoigne de la séparation stricte des colonnes de dominance oculaire
+D. l'intégration binoculaire de l'information visuelle s'effectue dès la couche IVc
+E. la couche IVc est le lieu d'intégration de la stéréopsie profonde
+
+Concernant l'extraction du contraste de luminance dans la rétine :
+$A. l'extraction du contraste de luminance est initiée directement au niveau de la rétine grâce à l'inhibition latérale
+$B. les cellules horizontales permettent la communication entre photorécepteurs adjacents et génèrent l'antagonisme centre-périphérie
+C. les illusions de contraste de surface résultent exclusivement d'une interprétation cognitive dans le cortex cérébral
+D. les cellules bipolaires à centre ON s'activent lorsque le centre de leur champ récepteur est placé à l'obscurité
+E. les cellules ganglionnaires rétiniennes transmettent au cerveau une mesure absolue de la luminance sans tenir compte des gradients
+
+Concernant les photopigments de la rétine humaine :
+$A. un sujet sain trichromate possède au moins 4 photopigments rétiniens différents
+$B. la rhodopsine est le photopigment spécifique présent dans le segment externe des bâtonnets
+$C. les cônes possèdent trois pigments distincts appelés iodopsines : érythrolabe (L), chlorolabe (M) et cyanolabe (S)
+D. la rhodopsine des bâtonnets et les iodopsines des cônes sont constituées de molécules rétiniennes dépourvues d'opsine
+$E. le rétinal, groupement chromophore des photopigments, est un dérivé de la vitamine A
+
+Concernant la pression acoustique et la propagation dans les fluides :
+$A. la pression acoustique pa représente la variation locale de pression par rapport à la pression initiale du milieu p₀
+$B. une surpression (pa > 0) correspond à une phase de compression des particules du milieu
+C. une dépression (pa < 0) correspond à une phase de condensation des particules
+$D. l'air a un coefficient de compressibilité très élevé, ce qui entraîne une vitesse du son plus faible que dans l'eau
+E. dans le vide, les variations de pression acoustique se propagent à la vitesse de la lumière
+
+Concernant la tonie et le seuil différentiel de fréquence :
+$A. la tonie correspond à la sensation subjective permettant de classifier un son comme grave ou aigu
+$B. la tonie dépend de façon prépondérante de la fréquence de l'onde sonore
+$C. selon la loi de Weber, le seuil différentiel relatif de fréquence Δf / f est approximativement constant entre 500 et 8000 Hz
+D. pour les fréquences très basses (< 100 Hz), le rapport Δf / f reste parfaitement constant et minimal
+E. l'oreille humaine moyenne est capable de percevoir les fréquences jusqu'à 100 kHz
+
+Concernant la sonie et le champ auditif humain :
+$A. la sonie est la qualité physiologique qualifiant l'intensité perçue d'un son
+$B. la courbe isosonique de 0 phone définit le seuil d'audibilité absolu pour un sujet jeune sain
+C. pour un son de 20 Hz, le seuil d'audibilité se situe à 0 dB comme pour un son de 1000 Hz
+$D. le seuil de douleur correspond à une courbe isosonique d'environ 120 phones
+E. la sensation de sonie est strictement indépendante de la fréquence du son émis
+
+Concernant les dioptres de l'appareil de la vision :
+$A. l'œil comporte 4 dioptres successifs centrés : cornéen antérieur, cornéen postérieur, cristallinien antérieur et cristallinien postérieur
+B. le dioptre cornéen postérieur est un dioptre convergent de +48 dioptries
+$C. la cornée considérée globalement peut être assimilée à un dioptre plan-convexe convergent de +42 dioptries
+$D. le cristallin non accommodé est assimilé à une lentille biconvexe convergente de puissance basale +18 dioptries
+E. la puissance totale de l'œil est la somme exacte simple des puissances de ses dioptres car leurs sommets sont confondus
+
+Concernant les mécanismes dioptriques de la myopie :
+$A. la myopie est une amétropie sphérique où l'œil est trop convergent pour sa longueur
+$B. l'image d'un objet situé à l'infini se forme en avant de la rétine chez le myope au repos
+$C. la myopie axile est liée à une longueur axiale du globe oculaire trop grande par rapport à sa puissance
+D. la correction de la myopie nécessite le port de verres convergents
+$E. le foyer image F' de la lentille correctrice doit coïncider avec le punctum remotum de l'œil myope
+
+Concernant les mécanismes dioptriques de l'hypermétropie :
+$A. l'hypermétropie est une amétropie sphérique où l'œil n'est pas assez convergent pour sa longueur
+$B. le punctum remotum d'un sujet hypermétrope est virtuel, situé en arrière de la rétine
+$C. pour voir nettement un objet situé à l'infini, le sujet hypermétrope doit obligatoirement accommoder
+D. l'image d'un objet à l'infini se forme spontanément en avant de la rétine chez l'hypermétrope au repos
+$E. l'hypermétropie est corrigée par une lentille convergente
+
+Concernant la presbytie et sa correction :
+$A. la presbytie se caractérise par un éloignement progressif du punctum proximum
+B. la presbytie s'accompagne d'une modification majeure de la position du punctum remotum
+$C. l'amplitude d'accommodation A diminue avec l'âge pour tomber à environ 3 dioptries vers 50 ans
+$D. la presbytie est corrigée en vision de près par des verres convergents placés sur la partie inférieure des lunettes
+E. la presbytie survient en raison d'une hypertonie des muscles ciliaires qui restent bloqués en contraction
+
+Concernant la dualité du système visuel :
+$A. le domaine photopique correspond à des luminances supérieures à 10 cd·m⁻²
+$B. la vision photopique fait intervenir les cônes, permet la perception des couleurs et offre une haute acuité visuelle
+$C. le domaine scotopique s'étend pour des luminances inférieures à 10⁻³ cd·m⁻²
+D. la vision scotopique utilise les cônes pour offrir une excellente vision des couleurs la nuit
+$E. le domaine mésopique est un domaine intermédiaire où cônes et bâtonnets fonctionnent simultanément
+
+Concernant la répartition des photorécepteurs sur la rétine :
+$A. la fovéa (centre optique) contient exclusivement des cônes à forte densité
+B. la papille (émergence du nerf optique) possède la plus forte densité de bâtonnets de toute la rétine
+$C. la papille constitue une tache aveugle physiologique au niveau du champ visuel
+$D. les bâtonnets sont très largement majoritaires dans la rétine périphérique (environ 120 millions)
+E. les vaisseaux sanguins rétiniens traversent directement le centre de la fovéa pour irriguer ses cônes
+
+Concernant les caractéristiques des voies magnocellulaire (M) et parvocellulaire (P) :
+$A. les cellules ganglionnaires de type P (parvocellulaires) représentent environ 90% des cellules ganglionnaires
+$B. les cellules P possèdent des champs récepteurs étroits, une réponse tonique et sont sensibles aux longueurs d'onde
+$C. les cellules de type M (magnocellulaires) ont un champ récepteur étendu et une vitesse de conduction axonale plus rapide
+$D. les cellules M sont spécialisées dans la détection du mouvement et du contraste de luminance sans traiter la couleur
+E. les cellules M sont hyper-concentrées au centre exact de la fovéa
+
+Concernant l'organisation anatomique des voies visuelles centrales :
+$A. les axones des cellules ganglionnaires rétiniennes se rassemblent au niveau de la papille pour former le nerf optique
+$B. au niveau du chiasma optique, seules les fibres issues des hémirétines nasales croisent la ligne médiane
+C. les fibres issues des hémirétines temporales décussent au niveau du chiasma optique pour rejoindre le côté opposé
+$D. le cortex visuel primaire V1 est situé de part et d'autre de la scissure calcarine du lobe occipital
+E. les voies visuelles se terminent directement dans le cortex moteur primaire du lobe frontal
+
+Concernant l'évaluation acoumétrique et audiométrique des surdités :
+$A. la conduction aérienne (CA) explore la totalité de la chaîne auditive (oreille externe, moyenne et interne)
+$B. la conduction osseuse (CO) explore directement la cochlée en court-circuitant l'oreille externe et moyenne
+$C. en cas de surdité de transmission unilatérale, le test de Weber au diapason est latéralisé du côté atteint
+D. une surdité de perception pure s'accompagne d'un test de Rinne négatif (CO > CA)
+$E. dans une surdité de transmission, la conduction osseuse reste stricto sensu normale
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant la nature et la propagation des ondes sonores ?
+$A. l'onde sonore est une onde mécanique élastique nécessitant un milieu matériel pour se propager
+B. dans les fluides, l'onde sonore se déplace sous forme d'onde transversale
+$C. l'onde sonore ne peut pas se propager dans le vide
+$D. la célérité du son dans les solides est supérieure à celle observée dans les liquides
+$E. la célérité du son dans un milieu gazeux augmente avec la température
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant la fréquence et la période d'une onde sonore passant de l'air à l'eau ?
+A. la fréquence de l'onde augmente lors de son entrée dans l'eau
+B. la période de l'onde diminue car l'eau est un milieu plus dense que l'air
+$C. la fréquence et la période restent strictement constantes car ce sont des caractéristiques propres de la source
+D. la longueur d'onde reste inchangée lors du changement de milieu
+$E. la vitesse de propagation varie lors du passage de l'air à l'eau, entraînant une modification de la longueur d'onde
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant l'impédance acoustique Z d'un milieu ?
+$A. elle traduit la résistance opposée par le milieu à sa mise en vibration
+B. elle est définie comme le rapport entre la pression acoustique et la célérité de l'onde
+$C. l'air possède une impédance acoustique très faible par rapport à celle de l'eau
+D. l'eau possède une impédance acoustique nettement plus faible que l'air
+$E. elle est égale au produit de la masse volumique du milieu par la célérité du son dans ce milieu
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant la mesure du niveau sonore en décibels (dB) ?
+A. la superposition de deux sources sonores de 10 dB chacune produit un son de 20 dB
+$B. l'échelle des décibels est une échelle logarithmique sans dimension
+$C. la superposition de deux sons incohérents de même niveau sonore S dB produit un niveau total de S + 3 dB
+D. le doublement de l'intensité acoustique se traduit par une augmentation de 10 dB du niveau sonore
+$E. deux moteurs identiques produisant chacun 60 dB génèrent ensemble un niveau sonore de 63 dB
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant la sonie et les unités de perception acoustique ?
+A. le phone est une unité physique objective mesurant la puissance acoustique surfacique
+$B. le phone et le décibel sont égaux uniquement à la fréquence de référence de 1000 Hz
+C. le phone mesure la sensation subjective de hauteur d'un son
+D. le seuil de douleur varie fortement en fonction de la fréquence, tout comme le seuil d'audibilité
+$E. la courbe du seuil de douleur est relativement plate à travers le champ des fréquences audibles
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant la mécanique de la membrane basilaire et la tonotopie cochléaire ?
+$A. la base de la membrane basilaire est étroite et rigide
+B. l'apex de la membrane basilaire est étroit et rigide, codant pour les sons aigus
+$C. les sons de hautes fréquences (aigus) stimulent préférentiellement la base de la cochlée
+$D. les sons de basses fréquences (graves) stimulent préférentiellement l'apex de la cochlée
+E. la membrane basilaire présente une largeur et une rigidité strictement uniformes de la base à l'apex
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant les épreuves acoumétriques au diapason ?
+$A. lors du test de Weber, un son latéralisé du côté malade signe une surdité de transmission
+B. lors du test de Weber, un son latéralisé du côté malade signe une surdité de perception
+$C. lors du test de Weber, un son latéralisé du côté sain signe une surdité de perception
+$D. le test de Rinne est dit positif lorsque la conduction aérienne est meilleure que la conduction osseuse (CA > CO)
+E. chez un sujet sain, le test de Rinne est négatif (CO > CA)
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant le test de Rinne et son interprétation clinique ?
+A. le test de Rinne est négatif (CO > CA) chez un sujet ayant une audition normale
+$B. un test de Rinne négatif (CO > CA) est caractéristique d'une surdité de transmission
+C. en cas de surdité de perception, le test de Rinne devient négatif
+$D. en cas de surdité de perception, le test de Rinne reste positif (CA > CO)
+E. le test de Rinne explore uniquement la conduction osseuse de façon isolée
+
+Au niveau de l'oreille externe :
+A. le conduit auditif externe présente une fréquence de résonance maximale à 5000 Hz
+$B. le conduit auditif externe présente une fréquence de résonance aux alentours de 2000 Hz à 3000 Hz
+$C. le pavillon de l'oreille participe à la diffraction et à la résonance pour des fréquences plus élevées, autour de 5000 Hz
+$D. l'oreille externe contribue à l'amplification passive de certaines fréquences du signal sonore
+E. l'oreille externe est remplie d'endolymphe riche en ions potassium
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant les compartiments et liquides de l'oreille interne ?
+A. la rampe tympanique contient de l'endolymphe
+$B. le canal cochléaire abrite l'endolymphe, un liquide riche en ions potassium (K+)
+C. la rampe vestibulaire contient un liquide riche en potassium identique à l'endolymphe
+$D. la périlymphe est pauvre en potassium et riche en sodium
+E. l'endolymphe baigne la rampe tympanique et s'écoule dans l'oreille moyenne
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant les 3 phases de genèse du message nerveux cochléaire ?
+$A. la phase liquidienne correspond à la propagation de l'onde de pression à travers les rampes cochléaires
+$B. la phase membranaire correspond aux mouvements relatifs de la membrane basilaire et de la membrane tectoriale
+$C. la phase cellulaire correspond à la transduction mécano-électrique au niveau des cellules ciliées
+D. la phase membranaire précède la phase liquidienne dans la chronologie de la stimulation
+E. la phase cellulaire se déroule sans aucune modification des potentiels de membrane des cellules ciliées
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant la dynamique des particules du milieu lors du passage d'une onde sonore ?
+$A. la vitesse particulaire varie de façon périodique au cours du temps
+B. la vitesse particulaire est maximale au niveau des points d'élongation maximale
+$C. la vitesse particulaire est maximale au passage par la position d'équilibre
+D. la vitesse particulaire est constante et égale à la célérité de l'onde
+E. la vitesse particulaire représente la vitesse de déplacement de l'onde dans l'espace
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant le rôle de l'oreille moyenne dans l'adaptation d'impédance ?
+$A. elle permet d'adapter l'impédance entre le milieu aérien extérieur et le milieu liquidien cochléaire
+B. sans l'oreille moyenne, l'onde sonore passerait du liquide à faible impédance vers l'air à haute impédance
+$C. l'amplification de pression repose principalement sur le rapport de surface entre le tympan et la fenêtre ovale
+$D. l'effet de levier de la chaîne ossiculaire contribue à l'augmentation de la pression au niveau de la fenêtre ovale
+E. l'oreille moyenne diminue la pression acoustique pour protéger la cochlée des sons faibles
+
+Un patient présente une surdité de transmission pure de l'oreille droite. Que s'attend-on à observer lors de l'examen ?
+$A. au test de Weber, le son est latéralisé à droite (côté malade)
+B. au test de Weber, le son est latéralisé à gauche (côté sain)
+C. le test de Rinne à droite est positif (CA > CO)
+$D. le test de Rinne à droite est négatif (CO > CA)
+$E. l'audiométrie tonale montre un trou (gap) entre la conduction aérienne abaissée et la conduction osseuse normale à droite
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant le masque acoustique et la fatigue auditive ?
+$A. l'effet de masque est maximal entre deux fréquences très proches
+$B. un son grave possède un pouvoir masquant supérieur sur un son aigu par rapport à l'inverse
+C. un son aigu masque très efficacement un son grave de fréquence inférieure
+$D. la fatigue auditive se traduit par un déplacement du seuil d'audibilité plus marqué pour des fréquences supérieures à celle du son fatiguant
+E. l'effet de masque n'affecte jamais l'intelligibilité de la parole
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant la relation entre célérité, longueur d'onde et milieu de propagation ?
+A. dans un milieu donné, la célérité du son varie proportionnellement avec la fréquence du son pur
+$B. la longueur d'onde λ est donnée par la relation λ = C / ν (où C est la célérité et ν la fréquence)
+$C. lorsque le son passe de l'air dans l'eau, sa célérité augmente et sa longueur d'onde augmente
+D. la longueur d'onde d'un son de 1000 Hz est plus courte dans l'eau que dans l'air
+E. dans un gaz, la célérité du son est inversement proportionnelle à la température absolue du milieu
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant la vitesse de propagation du son dans les différents états de la matière ?
+A. la célérité du son est plus grande dans les gaz que dans les liquides
+$B. la célérité du son dans l'acier ou le verre est supérieure à celle dans l'eau
+$C. la célérité du son dans l'eau est d'environ 1500 m/s, soit nettement supérieure à celle dans l'air (environ 340 m/s)
+D. la compressibilité très élevée de l'air explique sa grande vitesse de propagation sonore
+E. le vide permet une propagation ultra-rapide des ondes acoustiques
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant le niveau d'intensité sonore et l'addition de sources ?
+A. quatre sources sonores de 50 dB chacune produisent un niveau sonore total de 200 dB
+$B. deux sources sonores de 70 dB chacune produisent un niveau sonore total de 73 dB
+C. l'addition de deux sons identiques de même niveau sonore rajoute 6 dB au niveau initial
+$D. si l'intensité acoustique I est multipliée par 2, le niveau d'intensité sonore augmente de 3 dB
+E. si l'intensité acoustique I est multipliée par 10, le niveau d'intensité sonore augmente de 3 dB
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant l'impédance acoustique Z ?
+$A. elle est égale au rapport de la pression acoustique sur la vitesse particulaire
+B. elle est égale au rapport de la pression acoustique sur la célérité de l'onde
+C. l'impédance de l'eau est environ égale à celle de l'air
+$D. la différence majeure d'impédance entre l'air et l'eau entraînerait une réflexion de plus de 99% de l'énergie en l'absence d'oreille moyenne
+E. l'impédance s'exprime en décibels par mètre
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant les caractéristiques physiologiques de la membrane basilaire ?
+$A. la rigidité de la membrane basilaire diminue progressivement de la base vers l'apex
+$B. la largeur de la membrane basilaire augmente de la base vers l'apex
+C. les sons graves font vibrer la base étroite et rigide
+D. l'analyse en fréquence réalisée par la membrane basilaire est appelée tonotopie rétinotopique
+$E. les sons aigus provoquent une onde enveloppe dont le maximum de vibration se situe près de la base
+
+Concernant une surdité de perception unilatérale gauche :
+A. au test de Weber, le son est latéralisé à gauche (côté malade)
+$B. au test de Weber, le son est latéralisé à droite (côté sain)
+$C. au test de Rinne à gauche, la conduction aérienne reste supérieure à la conduction osseuse (Rinne positif)
+D. au test de Rinne à gauche, la conduction osseuse devient meilleure que la conduction aérienne (Rinne négatif)
+E. l'audiogramme montre une conservation stricte de la conduction aérienne avec baisse de la conduction osseuse
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant l'audiométrie tonale en cas de surdité de transmission ?
+$A. les seuils en conduction osseuse restent dans les limites de la normale
+$B. les seuils en conduction aérienne sont abaissés
+$C. le déficit auditif prédomine fréquemment sur les fréquences graves
+$D. la différence entre la courbe en conduction aérienne et la courbe en conduction osseuse est appelée le « gap » ostéo-aérien
+E. la conduction osseuse est strongly altérée sur toutes les fréquences
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant la transduction mécano-électrique dans l'organe de Corti ?
+$A. le mouvement relatif de la membrane basilaire et de la membrane tectoriale cisaille les stéréocils des cellules ciliées
+$B. l'inclinaison des stéréocils vers le cil le plus grand ouvre des canaux ioniques apicaux
+$C. l'entrée massive d'ions K+ issus de l'endolymphe provoque la dépolarisation de la cellule ciliée
+D. l'entrée d'ions sodium Na+ est le moteur principal de la dépolarisation initiale dans l'endolymphe
+$E. la dépolarisation ouvre des canaux calciques voltage-dépendants à la base de la cellule ciliée
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant le potentiel microphonique cochléaire ?
+$A. il s'agit d'un potentiel électrique alternatif qui reproduit la forme de l'onde acoustique stimulante
+$B. il est généré principalement par les cellules ciliées externes
+C. sa fréquence est indépendante de la fréquence du son stimulant
+D. il persiste inchangé après la mort cellulaire des cellules ciliées
+E. il est indépendant du déplacement de la membrane basilaire
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant le seuil d'audibilité et le seuil de douleur ?
+A. le seuil d'audibilité absolue est identique à 20 Hz, 1000 Hz et 4000 Hz
+$B. l'oreille humaine présente sa sensibilité maximale (seuil d'audibilité le plus bas) entre 1000 Hz et 4000 Hz
+$C. la courbe du seuil d'audibilité remonte fortement pour les très basses fréquences (graves)
+$D. le seuil de douleur se situe autour de 120 dB à 130 dB sur l'ensemble du spectre audible
+E. le seuil d'audibilité à 20 Hz est égal à 0 dB
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant la sonie et le phone ?
+$A. la sonie reflète l'intensité acoustique perçue par l'auditeur
+B. un son de 100 Hz émis à 40 dB a une sonie de 40 phones
+$C. par définition, à 1000 Hz, un niveau de n dB correspond à n phones
+$D. à 50 Hz, il faut un niveau en dB nettement supérieur à 40 dB pour obtenir une sensation de 40 phones
+E. les courbes isosoniques sont des lignes droites horizontales parfaites sur toute la plage de fréquence
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant la résonance du pavillon et du conduit auditif externe ?
+$A. l'oreille externe agit comme un amplificateur acoustique naturel
+B. le conduit auditif externe résonne préférentiellement autour de 500 Hz
+$C. la résonance du conduit auditif externe apporte un gain d'amplitude dans la zone des 2000 à 3000 Hz
+$D. les reliefs du pavillon génèrent des phénomènes de diffraction utiles à la localisation spatiale des sons
+E. l'oreille externe annule totalement l'effet de levier de l'oreille moyenne
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant la propagation des sons dans l'air et la température ?
+$A. la célérité du son dans l'air augmente avec la température
+B. la célérité du son dans l'air est de 340 m/s à n'importe quelle température entre -50°C et +50°C
+$C. pour une source de fréquence fixe, une augmentation de la température entraîne une augmentation de la longueur d'onde
+D. la fréquence de la source augmente automatiquement si l'air se réchauffe
+E. la masse volumique de l'air augmente lorsque la température augmente à pression constante
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant les caractéristiques de l'endolymphe et de la périlymphe ?
+$A. l'endolymphe possède une concentration élevée en K+ et faible en Na+
+B. l'endolymphe a la même composition ionique que le liquide céphalo-rachidien ou le plasma
+$C. le potentiel endocochléaire au niveau du canal cochléaire est positif (+80 mV) par rapport à la périlymphe
+$D. la périlymphe est riche en Na+ et pauvre en K+
+E. la strie vasculaire ne joue aucun rôle dans la sécrétion du potassium endolymphatique
+
+Quelle(s) est (sont) la (les) proposition(s) exacte(s) concernant le Rinne et le Weber en pratique acoumétrique ?
+A. le test de Weber utilise le diapason posé alternativement devant le pavillon puis sur la mastoïde
+$B. le test de Weber utilise le diapason posé sur la ligne médiane du crâne (front ou vertex)
+$C. un test de Rinne positif signifie que le patient entend le son plus fort ou plus longtemps en conduction aérienne qu'en conduction osseuse
+$D. chez un patient presbyacoustique, le Weber est indifférencié ou latéralisé du côté le moins atteint et le Rinne est positif bilatéralement
+E. un test de Rinne négatif est le signe pathognomonique d'une atteinte rétrocochléaire du nerf auditif
