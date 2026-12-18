@@ -1,5 +1,5 @@
 {
-    "Pharmacologie": ["Annales", "IA"],
+    "Pharmacologie": ["AnnalesS5", "AnnalesS6", "IA"],
     "Hormono-Reprod": {
         "SEMIOLOGIE": ["Annales", "IA"],
         "REPRODUCTION": ["Annales", "IA"],
@@ -13,5 +13,22 @@
         "NEUROLOGIE": ["Annales", "IA"],
         "PSYCHIATRIE": ["Annales", "IA"],
         "ORL-CMF-OPHTALMO": ["Annales", "IA"]
-    }
+    },
+    "Voies Urinaires et Génitales": {
+        "ANATOMIE-RADIOLOGIE": ["Annales", "IA"],
+        "PHYSIOLOGIE": ["Annales", "IA"],
+        "NEPHROLOGIE": ["Annales", "IA"],
+        "UROLOGIE": ["Annales", "IA"]
+    },
+    "Tissu Sanguin & Immunopathologie": {
+        "HEMATOPATHOLOGIE": ["Annales", "IA"],
+        "IMMUNOPATHOLOGIE": ["Annales", "IA"]
+    },
+    "Biopathologie Tissulaire": ["Annales", "IA"],
+    "Microbiologie": {
+        "BACTERIOLOGIE": ["Annales", "IA"],
+        "VIROLOGIE": ["Annales", "IA"],
+        "PARASITOLOGIE-MYCOLOGIE": ["Annales", "IA"]
+    },
+    "Revêtement Cutané": ["Annales", "IA"]
 }
