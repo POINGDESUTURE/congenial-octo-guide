@@ -1,5 +1,6 @@
+
 {
-    "Pharmacologie": ["AnnalesS5", "AnnalesS6", "IA"],
+    "Pharmacologie": ["Annales", "IA"],
     "Hormono-Reprod": {
         "SEMIOLOGIE": ["Annales", "IA"],
         "REPRODUCTION": ["Annales", "IA"],
@@ -30,5 +31,6 @@
         "VIROLOGIE": ["Annales", "IA"],
         "PARASITOLOGIE-MYCOLOGIE": ["Annales", "IA"]
     },
-    "Revêtement Cutané": ["Annales", "IA"]
+    "Revêtement Cutané": ["Annales", "IA"],
+    "Sémiologie Générale": ["Annales", "IA"]
 }
