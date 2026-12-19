@@ -1,0 +1,3081 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM Médecine - Interface UNESS (avec Cloud Sync)</title>
+
+    <!-- ===== DÉPENDANCES EXTERNES ===== -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- ===== FIREBASE SDK ===== -->
+    <script src="https://www.gstatic.com/firebasejs/12.17.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.17.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore-compat.js"></script>
+	
+    <script>
+      function showLoginModal() {
+        const modal = new bootstrap.Modal(document.getElementById('loginModal'));
+        modal.show();
+        document.getElementById('loginError')?.classList.add('hidden');
+      }
+      function showSignupModal() {
+        const modal = new bootstrap.Modal(document.getElementById('signupModal'));
+        modal.show();
+        document.getElementById('signupError')?.classList.add('hidden');
+      }
+      function logout() {
+        if (confirm("Voulez-vous vous déconnecter ?")) {
+          if (typeof auth !== 'undefined') auth.signOut().catch(console.error);
+        }
+      }
+    </script>
+
+    <!-- ===== STYLES PERSONNALISÉS ===== -->
+    <style>
+        body { background-color: #f2f4f7; font-family: 'Roboto', sans-serif; font-size: 0.9375rem; color: #1d2125; padding-top: 20px; }
+        .container { max-width: 1100px; }
+
+        .btn-uness { background-color: #1177d1; color: white; border: none; padding: 12px 24px; border-radius: 4px; text-transform: uppercase; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.5px; }
+        .btn-uness:hover { background-color: #0d5ea5; color: white; }
+
+        .hidden { display: none; }
+        .setup-card { background: white; border-radius: 8px; border: 1px solid #dee2e6; padding: 30px; }
+
+        #sessionScreen, #correctionScreen { background-color: #fff; padding: 30px; border-radius: 8px; border: 1px solid #dee2e6; }
+
+        .que { clear: left; text-align: left; margin: 0 auto 1.8em auto; border-bottom: 2px solid #949494; padding-bottom: 1.5em; }
+        .que::after { content: ""; display: table; clear: both; }
+        .que:last-child { border-bottom: none; }
+
+        .que .info { float: left; width: 7.5em; padding: .5em; margin-bottom: 1.8em; background-color: #f8f9fa; border: 1px solid #cad0d7; border-radius: 2px; }
+        .que h3.no { margin: 0; font-size: .8em; line-height: 1; }
+        .que span.qno { font-size: 1.5em; font-weight: 700; }
+        .que .info > div { font-size: .8em; margin-top: .7em; }
+
+        .que .content { margin: 0 0 0 8.5em; }
+        .que .content::after { content: ""; display: table; clear: both; }
+
+        .que .formulation { position: relative; padding: 0.5rem 0; margin-bottom: 1rem; color: #1d2125; background-color: #ffffff; }
+        .que .formulation::after { content: ""; display: table; clear: both; }
+
+        .accesshide { display: none !important; }
+
+        .que .qtext { margin-bottom: 1.5em; }
+        .que .qtext p:last-child { margin-bottom: 0; }
+        .que .qtext img { max-width: 100%; border-radius: 4px; margin-top: .5em; }
+
+        .que fieldset.ablock { border: 0; margin: 0; padding: 0; }
+        .que legend.prompt { display: none; }
+
+        .que .answer .r0, .que .answer .r1 { display: flex; margin: .25rem 0; align-items: flex-start; }
+        .que .answer .r0 input[type="checkbox"], .que .answer .r1 input[type="checkbox"] { margin: .3rem .5rem; width: 14px; flex-shrink: 0; }
+        .que .answernumber { min-width: 1.5em; font-weight: 700; }
+
+        .que .answer [data-region="answer-label"] { display: flex; align-items: flex-start; flex: 1; cursor: pointer; }
+        .que .answer [data-region="answer-label"] p { margin: 0; }
+        .que .answer .flex-fill { flex: 1; }
+
+        .que .answer .correct { background-color: #b2edaf; padding-bottom: 5px; border-radius: 2px; padding-right: 5px; }
+        .que .answer .correctnotchecked { background-color: #cde3cd; padding-bottom: 5px; border-radius: 2px; padding-right: 5px; }
+        .que .answer .incorrect { background-color: #f4b9b8; padding-bottom: 5px; border-radius: 2px; padding-right: 5px; }
+        .que .answer .incorrectnotchecked { background-color: #f4b9b8; padding-bottom: 5px; border-radius: 2px; padding-right: 5px; }
+        .que .answer .item-canceled { background-color: #e2e3e5; color: #6c757d; text-decoration: line-through; padding-bottom: 5px; border-radius: 2px; padding-right: 5px; }
+        .que .answer i.icon { font-size: 16px; margin-left: .4rem; }
+        .que .answer i.icon.fa-check { color: #2f7a3d; }
+        .que .answer i.icon.fa-times { color: #ca3120; }
+
+        .que .outcome { position: relative; padding: .75rem 1.25rem; margin-top: 1rem; border-radius: .5rem; color: #8e662e; background-color: #fcefdc; border: 1px solid #fbe8cd; font-style: italic; font-size: .9em; }
+
+        .que .correctness { display: inline-block; padding: .1em .7em; border-radius: 3px; font-size: .85em; font-weight: 700; }
+        .que .correctness.correct { color: #fff; background-color: #64a44e; }
+        .que .correctness.partiallycorrect { color: #1d2125; background-color: #f0ad4e; }
+        .que .correctness.incorrect, .que .correctness.notanswered { color: #fff; background-color: #ca3120; }
+
+        .que img { max-width: 100%; }
+
+        #sessionScreen .btn-primary, #correctionScreen .btn-primary { background-color: #a463ad; border-color: #a463ad; }
+        #sessionScreen .btn-primary:hover, #correctionScreen .btn-primary:hover { background-color: #905199; border-color: #894c91; }
+
+        .breadcrumb-nav { font-size: 0.85rem; color: #6c757d; margin-bottom: 1rem; }
+        .breadcrumb-nav span { cursor: pointer; }
+        .breadcrumb-nav span:hover { text-decoration: underline; color: #1177d1; }
+
+        #examTimerWidget {
+            position: fixed; top: 16px; right: 16px; z-index: 1050;
+            display: flex; align-items: center; gap: 8px;
+            background: #fff; border: 1px solid #dee2e6; border-radius: 20px;
+            padding: 6px 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            font-size: 0.85rem;
+        }
+        #examTimerWidget .badge-mode { color: #a463ad; font-weight: 600; }
+        #examTimerWidget #examTimerDisplay { font-weight: 700; font-variant-numeric: tabular-nums; }
+        #examTimerWidget #examTimerDisplay.low-time { color: #ca3120; }
+        #examTimerWidget .timer-toggle-btn {
+            background: none; border: none; color: #6c757d; padding: 0 2px; line-height: 1; cursor: pointer;
+        }
+        #examTimerWidget .timer-toggle-btn:hover { color: #1d2125; }
+        #examTimerWidget.collapsed .timer-collapsible { display: none; }
+        #examTimerWidget.collapsed { padding: 6px 10px; }
+        @media (max-width: 576px) {
+            #examTimerWidget { top: 8px; right: 8px; padding: 5px 10px; font-size: 0.8rem; }
+        }
+
+        .heatmap-wrapper { overflow-x: auto; }
+        .heatmap-months { display: flex; gap: 3px; margin-bottom: 4px; padding-left: 2px; }
+        .heatmap-months span { flex: 1; font-size: 0.7rem; color: #6c757d; min-width: 14px; text-transform: capitalize; }
+        .heatmap-grid { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 1fr); gap: 3px; min-width: 560px; }
+        .heatmap-cell { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+        .heatmap-legend { display: flex; align-items: center; gap: 4px; margin-top: 10px; font-size: 0.75rem; color: #6c757d; }
+        .heatmap-legend .heatmap-cell { width: 12px; height: 12px; }
+
+        #homeScreen { position: relative; }
+        .corner-menu-btn {
+            position: absolute; top: 14px; right: 14px; z-index: 5;
+            width: 34px; height: 34px; border-radius: 50%;
+            border: 1px solid #dee2e6; background: #fff; color: #6c757d;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; cursor: pointer;
+        }
+        .corner-menu-btn:hover { color: #1177d1; border-color: #1177d1; }
+
+        details.session-options { border: 1px solid #dee2e6; border-radius: 4px; padding: .6rem .9rem; }
+        details.session-options summary { cursor: pointer; font-weight: 600; font-size: 0.85rem; color: #495057; list-style: none; }
+        details.session-options summary::-webkit-details-marker { display: none; }
+        details.session-options summary::before { content: "▸ "; }
+        details.session-options[open] summary::before { content: "▾ "; }
+    
+/* Stats Cards */
+.stat-card {
+    border-left: 4px solid #1177d1;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* Chart Container */
+.card-body {
+    position: relative;
+    height: 100%;
+}
+
+/* Progress Bar Custom */
+.progress-bar {
+    transition: width 0.6s ease;
+}
+
+/* ===== SESSION : look UNESS ===== */
+#sessionScreen { background: transparent; border: 0; padding: 0; }
+.session-layout { display: flex; gap: 16px; align-items: flex-start; }
+.session-main { flex: 1; min-width: 0; background: #fff; border: 1px solid #dee2e6; border-radius: 8px; padding: 30px; }
+.session-title h3 { color: #2f2a85; font-weight: 500; margin-bottom: 1.2rem; }
+
+.que .formulation { background-color: #e7f3f5; padding: .9rem 1.1rem; border-radius: 4px; }
+.que .formulation.locked-msg { background-color: #e9ecef; color: #495057; }
+.que.dossier-head { border-bottom: 1px solid #dee2e6; }
+.dossier-title { font-weight: 700; margin-bottom: .5rem; }
+.dossier-context { white-space: pre-line; }
+
+.que .info .flag-link { display: block; margin-top: .7em; font-size: .85em; color: #0f6cbf; text-decoration: underline; cursor: pointer; }
+.que .info .flag-link.flagged { color: #ca3120; }
+.que .info .state, .que .info .grade { color: #495057; }
+
+.que .answer .r0 input[type="radio"], .que .answer .r1 input[type="radio"] { margin: .3rem .5rem; width: 14px; flex-shrink: 0; }
+.clear-choice { display: inline-block; margin-top: .4rem; font-size: .85em; color: #0f6cbf; }
+
+.qroc-row { display: flex; align-items: center; gap: .6rem; margin: .25rem 0; flex-wrap: wrap; }
+.qroc-row input.form-control { max-width: 420px; }
+.qroc-given { padding: .1rem .6rem; border-radius: 3px; }
+.qroc-given.correct { background: #b2edaf; }
+.qroc-given.incorrect { background: #f4b9b8; }
+
+.q-img { display: block; max-width: 100%; max-height: 70vh; margin: .3rem 0 .8rem; border-radius: 4px; cursor: zoom-in; }
+.q-actions { margin-top: .9rem; display: flex; align-items: center; gap: .8rem; }
+.btn-save { background: #ced4da; border: 1px solid #ced4da; color: #1d2125; font-size: .85rem; padding: .3rem .9rem; }
+.btn-save:hover { background: #b6bdc4; color: #1d2125; }
+.q-error { color: #ca3120; font-size: .85em; }
+.q-error.ok { color: #2f7a3d; }
+.btn-finish { background: #2f2a85; border: 1px solid #2f2a85; color: #fff; font-size: .9rem; padding: .45rem 1.1rem; }
+.btn-finish:hover { background: #231f68; color: #fff; }
+
+.que .outcome.explanation { margin-top: .6rem; color: #1d4e6b; background-color: #e3f0fa; border-color: #cfe4f4; font-style: normal; }
+
+/* Navigation du test */
+.session-nav { width: 260px; flex-shrink: 0; position: sticky; top: 16px; }
+body.exam-active .session-nav { margin-top: 48px; }
+.nav-card { background: #fff; border: 1px solid #dee2e6; border-radius: 8px; padding: 16px; margin-bottom: 12px; font-size: .85rem; }
+.nav-card h6 { font-weight: 700; margin-bottom: .8rem; display: flex; justify-content: space-between; align-items: center; }
+.nav-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: .8rem; }
+.nav-sq { position: relative; width: 30px; height: 38px; padding: 0; background: #fff; border: 1px solid #6c757d; border-radius: 3px; text-align: left; overflow: hidden; }
+.nav-sq .nsq-n { position: absolute; top: 2px; left: 4px; font-size: .7rem; line-height: 1; color: #1d2125; }
+.nav-sq .nsq-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: transparent; }
+.nav-sq.answered .nsq-bar { background: #2f2a85; }
+.nav-sq.flagged::after { content: ""; position: absolute; top: 0; right: 0; border-top: 10px solid #ca3120; border-left: 10px solid transparent; }
+.nav-sq.locked { background: #495057; cursor: not-allowed; }
+.nav-sq.locked .nsq-n { color: #fff; }
+.nav-sq.locked i { position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%); color: #fff; font-size: .7rem; }
+.nav-sq:hover:not(.locked) { border-color: #2f2a85; }
+.finish-link { color: #0f6cbf; text-decoration: underline; cursor: pointer; display: block; margin-bottom: .4rem; }
+.abandon-link { color: #6c757d; font-size: .8rem; text-decoration: underline; cursor: pointer; }
+.calc-result { margin-top: .5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.nav-toggle, .nav-close { display: none; }
+
+/* Zoom image */
+.lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, .85); z-index: 2000; display: flex; align-items: center; justify-content: center; cursor: zoom-out; padding: 16px; }
+.lightbox.hidden { display: none; }
+.lightbox img { max-width: 100%; max-height: 100%; }
+
+@media (max-width: 991px) {
+    .session-layout { display: block; }
+    .session-main { padding: 18px; }
+    .session-nav { position: fixed; top: 0; right: 0; bottom: 0; width: 290px; max-width: 90vw; background: #f2f4f7; padding: 12px; overflow-y: auto; transform: translateX(100%); transition: transform .25s; z-index: 1060; margin-top: 0 !important; box-shadow: -4px 0 16px rgba(0, 0, 0, .15); }
+    .session-nav.open { transform: none; }
+    .nav-toggle { display: flex; position: fixed; top: 90px; left: 0; z-index: 1040; width: 36px; height: 40px; align-items: center; justify-content: center; background: #a463ad; color: #fff; border: 0; border-radius: 0 8px 8px 0; }
+    .nav-close { display: inline-block; background: none; border: 0; font-size: 1.2rem; line-height: 1; color: #6c757d; }
+}
+@media (max-width: 767px) {
+    .que .info { float: none; width: auto; display: flex; flex-wrap: wrap; align-items: center; gap: .3em 1em; margin-bottom: .8em; }
+    .que .info > div, .que .info .flag-link { margin-top: 0; }
+    .que .content { margin-left: 0; }
+}
+</style>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script></head>
+
+<body>
+    <div class="container">
+        <!-- ===== ÉCRAN D'ACCUEIL ===== -->
+        <div id="homeScreen" class="setup-card shadow-sm">
+            <button type="button" class="corner-menu-btn" data-bs-toggle="modal" data-bs-target="#toolsModal" title="Compte et outils">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+
+            <h2 class="mb-4 text-center">🏥 QCM Médecine</h2>
+            <div id="loadingScreen" class="text-center p-4">
+                <div class="spinner-border text-primary"></div>
+                <p class="mt-2">Chargement...</p>
+            </div>
+
+            <div id="subjectsList" class="list-group list-group-flush"></div>
+        </div>
+
+        <!-- Modal Compte & outils -->
+        <div class="modal fade" id="toolsModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fa-solid fa-gear"></i> Compte & outils</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3 pb-3 border-bottom" id="authContainer">
+                            <div id="loggedOutButtons">
+                                <button class="btn btn-outline-primary btn-sm me-2" data-bs-dismiss="modal" onclick="showLoginModal()">
+                                    <i class="fa-solid fa-right-to-bracket"></i> Se connecter
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal" onclick="showSignupModal()">
+                                    <i class="fa-solid fa-user-plus"></i> S'inscrire
+                                </button>
+                            </div>
+                            <div id="loggedInButtons" class="hidden d-flex justify-content-between align-items-center">
+                                <span><i class="fa-solid fa-user-check me-2"></i>Connecté : <strong id="userEmail"></strong></span>
+                                <button class="btn btn-sm btn-outline-danger" data-bs-dismiss="modal" onclick="logout()">
+                                    <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mb-3">
+                            <button class="btn btn-outline-primary btn-sm" data-bs-dismiss="modal" onclick="startErrorReviewSession()">
+                                <i class="fa-solid fa-arrow-rotate-left"></i> Réviser mes erreurs
+                            </button>
+                            <button class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal" onclick="openStatsScreen()">
+                                <i class="fa-solid fa-chart-simple"></i> Statistiques
+                                <span class="badge bg-primary ms-1 hidden" id="homeStatsBadge"></span>
+                            </button>
+                            <button class="btn btn-outline-info btn-sm" id="migrationButtonContainer" style="display: none;" data-bs-dismiss="modal" onclick="migrateLocalToCloud()">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Sauvegarder dans le cloud
+                            </button>
+                        </div>
+
+                        <div class="border-top pt-3">
+                            <p class="text-muted small mb-2">Carnet d'erreurs</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-sm btn-outline-success" onclick="exportErrorLog()">
+                                    <i class="fa-solid fa-download"></i> Exporter (.txt)
+                                </button>
+                                <button class="btn btn-sm btn-outline-warning" onclick="resetErrorLog()">
+                                    <i class="fa-solid fa-eraser"></i> Vider
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger" onclick="resetErratums()">
+                                    <i class="fa-solid fa-trash-can"></i> Réinitialiser les erratums
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="statsScreen" class="hidden setup-card shadow-sm">
+            <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+                <button class="btn btn-sm btn-outline-secondary" onclick="closeStatsScreen()">← Retour</button>
+                <button class="btn btn-sm btn-outline-danger" onclick="resetStats()">
+                    <i class="fa-solid fa-trash-can"></i> Réinitialiser les statistiques
+                </button>
+            </div>
+            <h3 class="mb-4">📊 Statistiques détaillées</h3>
+            
+<!-- ===== EN-TÊTE =====
+-->
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">📊 <strong>Statistiques détaillées</strong></h4>
+    <div class="form-check form-switch">
+        <input class="form-check-input" type="checkbox" id="autoRefreshStats" checked>
+        <label class="form-check-label" for="autoRefreshStats">Rafraîchir automatiquement</label>
+    </div>
+</div>
+
+<!-- ===== FILTRES =====
+-->
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Matière</label>
+                <select id="statsSubjectFilter" class="form-select">
+                    <option value="all">Toutes les matières</option>
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Période</label>
+                <select id="statsPeriodFilter" class="form-select">
+                    <option value="all">Toute la période</option>
+                    <option value="7">7 derniers jours</option>
+                    <option value="30">30 derniers jours</option>
+                    <option value="90">90 derniers jours</option>
+                </select>
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button class="btn btn-uness w-100" onclick="loadStatistics()">➡️ Charger les stats</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== CARTES RÉSUMÉ =====
+-->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <i class="fas fa-book-medical fa-2x text-primary mb-2"></i>
+                <h5 class="card-title">QCM Totaux</h5>
+                <p class="card-text fs-3 fw-bold" id="totalQCM">0</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
+                <h5 class="card-title">QCM Réussis</h5>
+                <p class="card-text fs-3 fw-bold" id="successQCM">0</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <i class="fas fa-redo fa-2x text-warning mb-2"></i>
+                <h5 class="card-title">Tours Moyens</h5>
+                <p class="card-text fs-3 fw-bold" id="avgTours">0</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body text-center">
+                <i class="fas fa-clock fa-2x text-danger mb-2"></i>
+                <h5 class="card-title">Temps Moyen</h5>
+                <p class="card-text fs-3 fw-bold" id="avgTime">0s</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== STATISTIQUES PAR MATIÈRE =====
+-->
+<div class="card mb-4">
+    <div class="card-header bg-white">
+        <h5 class="mb-0">📚 <strong>Statistiques par matière</strong></h5>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>Matière</th>
+                        <th>Total QCM</th>
+                        <th>Vus</th>
+                        <th>Réussis</th>
+                        <th>Tours</th>
+                        <th>Temps Moyen</th>
+                        <th>Progression</th>
+                        <th>Estimation Fin</th>
+                    </tr>
+                </thead>
+                <tbody id="subjectStatsTable">
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- ===== VISUALISATIONS =====
+-->
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">📈 <strong>Progression par matière</strong></h5>
+            </div>
+            <div class="card-body">
+                <canvas id="progressChart" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">🔥 <strong>Heatmap des QCM</strong></h5>
+            </div>
+            <div class="card-body">
+                <canvas id="heatmapChart" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">⏱️ <strong>Temps de réponse moyen</strong></h5>
+            </div>
+            <div class="card-body">
+                <canvas id="timeChart" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">🔄 <strong>Nombre de tours par matière</strong></h5>
+            </div>
+            <div class="card-body">
+                <canvas id="toursChart" height="300"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ESTIMATION DE FIN =====
+-->
+<div class="card">
+    <div class="card-header bg-white">
+        <h5 class="mb-0">🎯 <strong>Estimation de fin de révision</strong></h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Rythme actuel :</label>
+                    <p id="currentPace" class="fs-5">0 QCM/jour</p>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">QCM restants :</label>
+                    <p id="remainingQCM" class="fs-5">0</p>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Date estimée de fin :</label>
+                    <p id="estimatedEndDate" class="fs-5">--/--/----</p>
+                </div>
+                <div class="mb-3">
+                    <div class="progress" style="height: 25px;">
+                        <div id="globalProgressBar" class="progress-bar" role="progressbar" style="width: 0%">0%</div>
+                    </div>
+                    <p class="mt-2 text-center fw-bold">Progression globale</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </div>
+
+        <div id="chapterScreen" class="hidden setup-card shadow-sm">
+            <button class="btn btn-sm btn-outline-secondary mb-3" onclick="backOneLevel()">← Retour</button>
+            <div id="breadcrumb" class="breadcrumb-nav"></div>
+            <h3 id="currentSubjectTitle" class="mb-4"></h3>
+            <div id="chaptersList" class="list-group list-group-flush"></div>
+        </div>
+
+        <div id="qcmScreen" class="hidden setup-card shadow-sm">
+            <button class="btn btn-sm btn-outline-secondary mb-3" onclick="backToChapters()">← Retour</button>
+            <h4 id="sessionChapterTitle" class="text-primary mb-4"></h4>
+            <div class="mb-3" style="max-width: 300px;">
+                <label class="form-label fw-bold">Nombre de questions :</label>
+                <input type="number" id="sessionSize" class="form-control" value="10">
+            </div>
+
+            <details class="session-options mb-4">
+                <summary>Options avancées (mode examen, mode DP)</summary>
+                <div class="pt-3">
+                    <div class="form-check form-switch mb-2">
+                        <input class="form-check-input" type="checkbox" id="examModeToggle" onchange="toggleExamDurationInput()">
+                        <label class="form-check-label" for="examModeToggle">Mode examen (chrono, aucun indice, correction uniquement à la fin)</label>
+                    </div>
+                    <div class="mb-3 hidden" id="examDurationWrapper" style="max-width: 300px;">
+                        <label class="form-label fw-bold">Durée du chrono (minutes) :</label>
+                        <input type="number" id="examDurationInput" class="form-control" value="30">
+                    </div>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="dpModeToggle">
+                        <label class="form-check-label" for="dpModeToggle">Mode DP, Dossier Progressif (validation séquentielle et définitive de chaque question)</label>
+                    </div>
+                </div>
+            </details>
+
+            <button class="btn btn-uness w-100" onclick="startSession()">Démarrer la série</button>
+        </div>
+
+        <div id="examTimerWidget" class="hidden">
+            <button class="timer-toggle-btn" onclick="toggleExamTimerCollapse()" title="Masquer/afficher le chrono">
+                <i class="fa-solid fa-hourglass-half"></i>
+            </button>
+            <span class="timer-collapsible badge-mode">Examen</span>
+            <span class="timer-collapsible" id="examTimerDisplay">00:00</span>
+        </div>
+
+        <div id="sessionScreen" class="hidden">
+            <button type="button" class="nav-toggle" onclick="toggleNavDrawer()" title="Navigation du test">
+                <i class="fa-solid fa-list-check"></i>
+            </button>
+            <div class="session-layout">
+                <div class="session-main">
+                    <div id="sessionTitle" class="session-title"></div>
+                    <div id="questionsContainer"></div>
+                    <div class="submitbtns text-end mt-4">
+                        <button class="btn btn-finish" onclick="openFinishSummary()">Terminer le test…</button>
+                    </div>
+                </div>
+
+                <aside id="navDrawer" class="session-nav">
+                    <div class="nav-card">
+                        <h6>Navigation du test <button type="button" class="nav-close" onclick="toggleNavDrawer()" title="Fermer">&times;</button></h6>
+                        <div id="navGrid" class="nav-grid"></div>
+                        <a class="finish-link" onclick="openFinishSummary()">Terminer le test…</a>
+                        <a class="abandon-link" onclick="abandonSession()">Quitter sans corriger</a>
+                    </div>
+                    <div class="nav-card" id="calcBlock">La calculatrice n'est pas activée.</div>
+                </aside>
+            </div>
+        </div>
+
+        <div id="correctionScreen" class="hidden">
+            <div class="setup-card text-center mb-4">
+                <h2 id="score" class="text-primary"></h2>
+                <div class="mt-3">
+                    <button class="btn btn-uness me-2" onclick="backToQCMScreen()">Nouvelle session</button>
+                    <button class="btn btn-success" onclick="exportErrorLog()"><i class="fa-solid fa-file-export"></i> Exporter Carnet d'Erreurs (.txt)</button>
+                </div>
+            </div>
+            <div id="correctionDetails"></div>
+        </div>
+
+        <!-- Recapitulatif avant de terminer le test -->
+        <div class="modal fade" id="finishModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Récapitulatif du test</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" id="finishSummaryBody"></div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Retourner au test</button>
+                        <button type="button" class="btn btn-finish" onclick="validateFullSession()">Tout envoyer et terminer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zoom image -->
+        <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()"><img id="lightboxImg" src="" alt=""></div>
+
+        <!-- MODALS -->
+        <div class="modal fade" id="loginModal" tabindex="-1" data-bs-backdrop="static">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fa-solid fa-right-to-bracket"></i> Se connecter</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="loginForm">
+                            <div class="mb-3">
+                                <label for="loginEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="loginEmail" placeholder="ton@email.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="loginPassword" class="form-label">Mot de passe</label>
+                                <input type="password" class="form-control" id="loginPassword" placeholder="Mot de passe" required>
+                            </div>
+                            <div id="loginError" class="alert alert-danger hidden"></div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button type="button" class="btn btn-primary" onclick="loginWithModal()">
+                            <i class="fa-solid fa-right-to-bracket"></i> Se connecter
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="signupModal" tabindex="-1" data-bs-backdrop="static">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title"><i class="fa-solid fa-user-plus"></i> S'inscrire</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="signupForm">
+                            <div class="mb-3">
+                                <label for="signupEmail" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="signupEmail" placeholder="ton@email.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="signupPassword" class="form-label">Mot de passe (min 6 caractères)</label>
+                                <input type="password" class="form-control" id="signupPassword" placeholder="Mot de passe" required>
+                            </div>
+                            <div id="signupError" class="alert alert-danger hidden"></div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button type="button" class="btn btn-primary" onclick="signupWithModal()">
+                            <i class="fa-solid fa-user-plus"></i> S'inscrire
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // =============================================
+        // CONFIGURATION FIREBASE
+        // =============================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyAGN9ncsAXA6zOQF9euLL69YTX0yKjADV4",
+            authDomain: "medicomed.firebaseapp.com",
+            projectId: "medicomed",
+            storageBucket: "medicomed.firebasestorage.app",
+            messagingSenderId: "653914992834",
+            appId: "1:653914992834:web:88bc3797fe83ef7c6d4b5b"
+        };
+
+        const app = firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth(app);
+        const db = firebase.firestore(app);
+
+        db.settings({
+            cacheSizeBytes: firebase.firestore.CACHE_SIZE_UNLIMITED,
+            merge: true
+        });
+
+        // =============================================
+        // VARIABLES GLOBALES
+        // =============================================
+        let data = {};
+        let allQcmsIndex = {};
+        let currentPath = [];
+        let currentSession = [];
+        let missedAnswers = [];
+        let sessionValidated = false;
+        let examMode = false;
+        let dpMode = false;
+        let examEndTime = null;
+        let examTimerInterval = null;
+        let dpValidated = [];
+        let currentUser = null;
+        let sessionConfidence = {};   // qcmId -> 'sure' | 'hesitant' | 'guess'
+        let sessionTimes = {};        // qcmId -> secondes avant la premiere reponse
+        let sessionAnswers = {};      // qIdx -> [indices] (QCM/QCU) ou texte (QROC)
+        let sessionSaved = {};        // qIdx -> true si "Enregistrer" (dossier libre)
+        let sessionFlags = {};        // qIdx -> true si question marquee
+        let dossiersIndex = {};       // id de dossier -> dossier
+        let sessionStartTime = null;
+        let questionStartTimes = {};
+        let currentQuestionIndex = null;
+
+        // =============================================
+        // FONCTION BARÈME EDN DE NOTATION
+        // =============================================
+        function calculateEDNPoints(userAnswers, qcmOptions) {
+            const canceledItems = getCanceledItems();
+            let errors = 0;
+
+            qcmOptions.forEach((opt, idx) => {
+                if (canceledItems.includes(opt.id)) return; // Ne pas compter les items annulés
+                
+                const isUserChecked = userAnswers.includes(idx);
+                const isCorrect = opt.isCorrect;
+                
+                if (isUserChecked !== isCorrect) {
+                    errors++;
+                }
+            });
+
+            if (errors === 0) return 1.0;
+            if (errors === 1) return 0.5;
+            if (errors === 2) return 0.2;
+            return 0.0;
+        }
+
+        // =============================================
+        // FONCTIONS D'AUTHENTIFICATION
+        // =============================================
+        function showLoginModal() {
+            const modalEl = document.getElementById('loginModal');
+            if (modalEl) {
+                const modal = new bootstrap.Modal(modalEl);
+                modal.show();
+                const errorEl = document.getElementById('loginError');
+                if (errorEl) errorEl.classList.add('hidden');
+            }
+        }
+
+        function showSignupModal() {
+            const modalEl = document.getElementById('signupModal');
+            if (modalEl) {
+                const modal = new bootstrap.Modal(modalEl);
+                modal.show();
+                const errorEl = document.getElementById('signupError');
+                if (errorEl) errorEl.classList.add('hidden');
+            }
+        }
+
+        async function loginWithModal() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            const errorContainer = document.getElementById('loginError');
+
+            if (!email || !password) {
+                errorContainer.textContent = "Veuillez remplir tous les champs.";
+                errorContainer.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                await auth.signInWithEmailAndPassword(email, password);
+                bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+                document.getElementById('loginForm').reset();
+            } catch (error) {
+                console.error("Erreur de connexion :", error);
+                errorContainer.textContent = getFirebaseAuthErrorMessage(error.code);
+                errorContainer.classList.remove('hidden');
+            }
+        }
+
+        async function signupWithModal() {
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const errorContainer = document.getElementById('signupError');
+
+            if (!email || !password) {
+                errorContainer.textContent = "Veuillez remplir tous les champs.";
+                errorContainer.classList.remove('hidden');
+                return;
+            }
+
+            if (password.length < 6) {
+                errorContainer.textContent = "Le mot de passe doit contenir au moins 6 caractères.";
+                errorContainer.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                await auth.createUserWithEmailAndPassword(email, password);
+                bootstrap.Modal.getInstance(document.getElementById('signupModal')).hide();
+                document.getElementById('signupForm').reset();
+                alert("Compte créé avec succès ! Bienvenue sur QCM Médecine.");
+            } catch (error) {
+                console.error("Erreur d'inscription :", error);
+                errorContainer.textContent = getFirebaseAuthErrorMessage(error.code);
+                errorContainer.classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            if (confirm("Voulez-vous vous déconnecter ? Vos données locales seront conservées.")) {
+                auth.signOut().catch(error => {
+                    console.error("Erreur de déconnexion :", error);
+                });
+            }
+        }
+
+        function getFirebaseAuthErrorMessage(errorCode) {
+            const messages = {
+                'auth/user-not-found': 'Aucun compte trouvé avec cet email.',
+                'auth/wrong-password': 'Mot de passe incorrect.',
+                'auth/email-already-in-use': 'Un compte existe déjà avec cet email.',
+                'auth/invalid-email': 'Email invalide.',
+                'auth/weak-password': 'Le mot de passe doit contenir au moins 6 caractères.',
+                'auth/network-request-failed': 'Erreur de connexion. Vérifiez votre connexion internet.',
+                'auth/internal-error': 'Erreur interne. Veuillez réessayer.'
+            };
+            return messages[errorCode] || "Une erreur est survenue. Veuillez réessayer.";
+        }
+
+        function updateAuthUI() {
+            const loggedOutButtons = document.getElementById('loggedOutButtons');
+            const loggedInButtons = document.getElementById('loggedInButtons');
+            const userEmailElement = document.getElementById('userEmail');
+            const migrationButton = document.getElementById('migrationButtonContainer');
+
+            if (currentUser) {
+                loggedOutButtons.classList.add('hidden');
+                loggedInButtons.classList.remove('hidden');
+                userEmailElement.textContent = currentUser.email;
+                migrationButton.style.display = (localStorage.getItem('qcm_attempts_log') || localStorage.getItem('digital_error_log')) ? 'block' : 'none';
+            } else {
+                loggedOutButtons.classList.remove('hidden');
+                loggedInButtons.classList.add('hidden');
+                userEmailElement.textContent = '';
+                migrationButton.style.display = 'none';
+            }
+        }
+
+        auth.onAuthStateChanged((user) => {
+            currentUser = user;
+            updateAuthUI();
+            if (user) {
+                console.log("✅ Utilisateur connecté :", user.uid, user.email);
+                syncLocalToCloud();
+                loadCloudData();
+            } else {
+                console.log("❌ Aucun utilisateur connecté");
+            }
+        });
+
+        // =============================================
+        // SYNCHRONISATION
+        // =============================================
+        async function syncLocalToCloud() {
+            if (!currentUser) return;
+
+            const userId = currentUser.uid;
+            const batch = db.batch();
+
+            try {
+                const localAttempts = JSON.parse(localStorage.getItem('qcm_attempts_log') || '[]');
+                if (localAttempts.length > 0) {
+                    const cloudAttemptsSnapshot = await db.collection(`users/${userId}/qcmAttempts`).get();
+                    const cloudAttempts = cloudAttemptsSnapshot.docs.map(doc => doc.data());
+
+                    const newAttempts = localAttempts.filter(local => {
+                        return !cloudAttempts.some(cloud =>
+                            cloud.qcmId === local.qcmId && cloud.date === local.date && cloud.timestamp === local.timestamp
+                        );
+                    });
+
+                    newAttempts.forEach(attempt => {
+                        const docRef = db.collection(`users/${userId}/qcmAttempts`).doc();
+                        batch.set(docRef, {
+                            ...attempt,
+                            userId: userId,
+                            syncedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                    });
+                }
+
+                const localErrorLog = JSON.parse(localStorage.getItem('digital_error_log') || '{}');
+                if (Object.keys(localErrorLog).length > 0) {
+                    const cloudErrorLogSnapshot = await db.collection(`users/${userId}/errorLog`).get();
+                    const cloudErrorLog = {};
+                    cloudErrorLogSnapshot.forEach(doc => {
+                        cloudErrorLog[doc.data().key] = doc.data();
+                    });
+
+                    Object.entries(localErrorLog).forEach(([key, value]) => {
+                        if (!cloudErrorLog[key] || JSON.stringify(cloudErrorLog[key]) !== JSON.stringify(value)) {
+                            const docRef = db.collection(`users/${userId}/errorLog`).doc(safeErrorDocId(key));
+                            batch.set(docRef, {
+                                ...value,
+                                key: key,
+                                userId: userId,
+                                syncedAt: firebase.firestore.FieldValue.serverTimestamp()
+                            });
+                        }
+                    });
+                }
+
+                const localCanceledQcms = JSON.parse(localStorage.getItem('canceled_qcms') || '[]');
+                const localCanceledItems = JSON.parse(localStorage.getItem('canceled_items') || '[]');
+
+                if (localCanceledQcms.length > 0 || localCanceledItems.length > 0) {
+                    const metadataRef = db.collection(`users/${userId}/metadata`).doc('canceled');
+                    batch.set(metadataRef, {
+                        canceledQcms: localCanceledQcms,
+                        canceledItems: localCanceledItems,
+                        userId: userId,
+                        syncedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+                }
+
+                const preferences = {
+                    examTimerCollapsed: localStorage.getItem('examTimerCollapsed') || '0',
+                    theme: localStorage.getItem('theme') || 'light'
+                };
+                const preferencesRef = db.collection(`users/${userId}/metadata`).doc('preferences');
+                batch.set(preferencesRef, {
+                    ...preferences,
+                    userId: userId,
+                    syncedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+
+                await batch.commit();
+                localStorage.setItem('lastSync', new Date().toISOString());
+            } catch (error) {
+                console.error("❌ Erreur de synchronisation :", error);
+            }
+        }
+
+        async function loadCloudData() {
+            if (!currentUser) return;
+
+            const userId = currentUser.uid;
+
+            try {
+                const attemptsSnapshot = await db.collection(`users/${userId}/qcmAttempts`).get();
+                const cloudAttempts = attemptsSnapshot.docs.map(doc => doc.data());
+                if (cloudAttempts.length > 0) {
+                    const localAttempts = JSON.parse(localStorage.getItem('qcm_attempts_log') || '[]');
+                    const mergedAttempts = mergeAttempts(localAttempts, cloudAttempts);
+                    localStorage.setItem('qcm_attempts_log', JSON.stringify(mergedAttempts));
+                }
+
+                const errorLogSnapshot = await db.collection(`users/${userId}/errorLog`).get();
+                const cloudErrorLog = {};
+                errorLogSnapshot.forEach(doc => {
+                    cloudErrorLog[doc.data().key] = doc.data();
+                });
+                const localErrorLog = JSON.parse(localStorage.getItem('digital_error_log') || '{}');
+                const mergedErrorLog = { ...localErrorLog, ...cloudErrorLog };
+                localStorage.setItem('digital_error_log', JSON.stringify(mergedErrorLog));
+
+                const metadataSnapshot = await db.collection(`users/${userId}/metadata`).doc('canceled').get();
+                if (metadataSnapshot.exists) {
+                    const data = metadataSnapshot.data();
+                    localStorage.setItem('canceled_qcms', JSON.stringify(data.canceledQcms || []));
+                    localStorage.setItem('canceled_items', JSON.stringify(data.canceledItems || []));
+                }
+
+                const preferencesSnapshot = await db.collection(`users/${userId}/metadata`).doc('preferences').get();
+                if (preferencesSnapshot.exists) {
+                    const data = preferencesSnapshot.data();
+                    localStorage.setItem('examTimerCollapsed', data.examTimerCollapsed || '0');
+                    localStorage.setItem('theme', data.theme || 'light');
+                }
+
+                if (typeof displaySubjects === 'function') displaySubjects();
+                if (typeof renderHomeStats === 'function') renderHomeStats();
+            } catch (error) {
+                console.error("❌ Erreur de chargement des données cloud :", error);
+            }
+        }
+
+        function mergeAttempts(localAttempts, cloudAttempts) {
+            const merged = [...localAttempts];
+            const mergedIds = new Set(localAttempts.map(a => `${a.qcmId}-${a.timestamp || a.date}`));
+
+            cloudAttempts.forEach(cloud => {
+                const id = `${cloud.qcmId}-${cloud.timestamp || cloud.date}`;
+                if (!mergedIds.has(id)) {
+                    merged.push(cloud);
+                    mergedIds.add(id);
+                }
+            });
+
+            merged.sort((a, b) => {
+                const aTime = new Date(a.timestamp || a.date).getTime();
+                const bTime = new Date(b.timestamp || b.date).getTime();
+                return bTime - aTime;
+            });
+
+            const MAX_ATTEMPTS_LOG = 5000;
+            if (merged.length > MAX_ATTEMPTS_LOG) {
+                merged.splice(MAX_ATTEMPTS_LOG);
+            }
+
+            return merged;
+        }
+
+        async function syncAllData() {
+            if (!currentUser) return;
+            await syncLocalToCloud();
+            await loadCloudData();
+        }
+
+        setInterval(syncAllData, 5 * 60 * 1000);
+
+        function afterUserAction() {
+            setTimeout(syncAllData, 1000);
+        }
+
+        async function migrateLocalToCloud() {
+            if (!currentUser) {
+                alert("Connectez-vous d'abord !");
+                return;
+            }
+
+            if (!confirm("Voulez-vous migrer vos données locales vers le cloud ?")) return;
+
+            const userId = currentUser.uid;
+            const batch = db.batch();
+            let count = 0;
+
+            try {
+                const attemptsLog = JSON.parse(localStorage.getItem('qcm_attempts_log') || '[]');
+                attemptsLog.forEach(attempt => {
+                    if (!attempt.timestamp) attempt.timestamp = Date.now();
+                    const docRef = db.collection(`users/${userId}/qcmAttempts`).doc();
+                    batch.set(docRef, { ...attempt, userId: userId, migratedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                    count++;
+                });
+
+                const errorLog = JSON.parse(localStorage.getItem('digital_error_log') || '{}');
+                Object.entries(errorLog).forEach(([key, value]) => {
+                    const docRef = db.collection(`users/${userId}/errorLog`).doc(safeErrorDocId(key));
+                    batch.set(docRef, { ...value, key: key, userId: userId, migratedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                    count++;
+                });
+
+                const canceledQcms = JSON.parse(localStorage.getItem('canceled_qcms') || '[]');
+                const canceledItems = JSON.parse(localStorage.getItem('canceled_items') || '[]');
+                if (canceledQcms.length > 0 || canceledItems.length > 0) {
+                    const metadataRef = db.collection(`users/${userId}/metadata`).doc('canceled');
+                    batch.set(metadataRef, { canceledQcms, canceledItems, userId, migratedAt: firebase.firestore.FieldValue.serverTimestamp() });
+                    count++;
+                }
+
+                await batch.commit();
+                alert(`✅ Migration terminée ! ${count} éléments synchronisés.`);
+                document.getElementById('migrationButtonContainer').style.display = 'none';
+            } catch (error) {
+                console.error("❌ Erreur migration :", error);
+            }
+        }
+
+        // =============================================
+        // UTILITAIRES ET LOGIQUE LOCALESTORAGE
+        // =============================================
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function shuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        function generateCleanId(str) {
+            return str.toLowerCase().replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').slice(0, 100);
+        }
+
+        // Un ID de document Firestore ne peut pas contenir de "/" (interprété comme un
+        // séparateur de segments), ce que la clé lisible du carnet d'erreurs peut très bien
+        // contenir (ex: "et/ou"). On calcule donc un ID sûr : préfixe lisible tronqué + hash
+        // court pour éviter les collisions entre deux clés proches. Le texte original reste
+        // intact dans le champ "key" du document, donc rien ne change côté lecture.
+        function safeErrorDocId(str) {
+            let hash = 0;
+            for (let i = 0; i < str.length; i++) {
+                hash = (hash * 31 + str.charCodeAt(i)) | 0;
+            }
+            const hashPart = Math.abs(hash).toString(36);
+            const readablePart = generateCleanId(str).slice(0, 80);
+            return `${readablePart}_${hashPart}`;
+        }
+
+        function getCanceledQCMs() { return JSON.parse(localStorage.getItem('canceled_qcms') || '[]'); }
+        function getCanceledItems() { return JSON.parse(localStorage.getItem('canceled_items') || '[]'); }
+        function getErrorLog() { return JSON.parse(localStorage.getItem('digital_error_log') || '{}'); }
+        function getAttemptsLog() { return JSON.parse(localStorage.getItem('qcm_attempts_log') || '[]'); }
+
+        async function saveAttempt(record) {
+            if (!record.timestamp) record.timestamp = Date.now();
+
+            const log = getAttemptsLog();
+            const exists = log.some(a => a.qcmId === record.qcmId && a.timestamp === record.timestamp);
+            if (!exists) {
+                log.push(record);
+                if (log.length > 5000) log.splice(0, log.length - 5000);
+                localStorage.setItem('qcm_attempts_log', JSON.stringify(log));
+            }
+
+            if (currentUser) {
+                try {
+                    const snapshot = await db.collection(`users/${currentUser.uid}/qcmAttempts`)
+                        .where('qcmId', '==', record.qcmId)
+                        .where('timestamp', '==', record.timestamp)
+                        .get();
+
+                    if (snapshot.empty) {
+                        await db.collection(`users/${currentUser.uid}/qcmAttempts`).add({
+                            ...record,
+                            userId: currentUser.uid,
+                            syncedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                    }
+                } catch (error) {
+                    console.error("❌ Erreur Firestore :", error);
+                }
+            }
+            afterUserAction();
+        }
+
+        function getQcmStats(qcmId) {
+            const attempts = getAttemptsLog().filter(a => a.qcmId === qcmId);
+            if (attempts.length === 0) return { label: 'Jamais vu', cls: 'secondary' };
+
+            const lastTwo = attempts.slice(-2);
+            const masteredRecently = lastTwo.length >= 2 && lastTwo.every(a => a.correct);
+            const errorCount = attempts.filter(a => !a.correct).length;
+
+            if (masteredRecently) return { label: 'Maîtrisé', cls: 'success' };
+            if (errorCount >= 2) return { label: 'Erreur récurrente', cls: 'danger' };
+            return { label: `Vu ${attempts.length}×`, cls: 'info' };
+        }
+
+        function computeGlobalStats() {
+            const log = getAttemptsLog();
+            const total = log.length;
+            if (total === 0) return null;
+
+            const successCount = log.filter(a => a.correct).length;
+            const successRate = (successCount / total * 100).toFixed(1);
+
+            const byConf = { sure: [], hesitant: [], guess: [] };
+            log.forEach(a => {
+                if (a.confidence && byConf[a.confidence]) byConf[a.confidence].push(a.correct);
+            });
+            const rateOf = key => {
+                const arr = byConf[key];
+                if (arr.length === 0) return null;
+                return (arr.filter(Boolean).length / arr.length * 100).toFixed(0);
+            };
+
+            return {
+                total,
+                successRate,
+                sureRate: rateOf('sure'),
+                hesitantRate: rateOf('hesitant'),
+                guessRate: rateOf('guess'),
+                falseCertaintyCount: byConf.sure.filter(c => !c).length
+            };
+        }
+
+        async function logItemResult(subjectPath, qcmQuestion, itemText, status, qcmId, isExam) {
+            const log = getErrorLog();
+            const key = `${subjectPath} > ${qcmQuestion} > ${itemText}`;
+
+            if (!log[key]) {
+                log[key] = {
+                    p: subjectPath,
+                    q: qcmQuestion,
+                    i: itemText,
+                    qcmId: qcmId,
+                    fp: 0,
+                    fn: 0,
+                    examErrorCount: 0,
+                    confidence: sessionConfidence[qcmId] || 'non spécifié'
+                };
+            }
+
+            if (status === 'false_positive') {
+                log[key].fp += 1;
+                if (isExam) log[key].examErrorCount = (log[key].examErrorCount || 0) + 1;
+            } else if (status === 'false_negative') {
+                log[key].fn += 1;
+                if (isExam) log[key].examErrorCount = (log[key].examErrorCount || 0) + 1;
+            }
+
+            if (sessionConfidence[qcmId]) log[key].confidence = sessionConfidence[qcmId];
+
+            localStorage.setItem('digital_error_log', JSON.stringify(log));
+
+            if (currentUser) {
+                try {
+                    await db.collection(`users/${currentUser.uid}/errorLog`).doc(safeErrorDocId(key)).set({
+                        ...log[key],
+                        key: key,
+                        userId: currentUser.uid,
+                        syncedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    });
+                } catch (error) {
+                    console.error("❌ Erreur Firestore :", error);
+                }
+            }
+            afterUserAction();
+        }
+
+        function setConfidence(qcmId, level) {
+            sessionConfidence[qcmId] = level;
+            saveSessionState();
+            const log = getErrorLog();
+            let updated = false;
+
+            Object.keys(log).forEach(key => {
+                if (log[key].qcmId === qcmId) {
+                    log[key].confidence = level;
+                    updated = true;
+                }
+            });
+
+            if (updated) {
+                localStorage.setItem('digital_error_log', JSON.stringify(log));
+                afterUserAction();
+            }
+        }
+
+        function cancelQCM(qcmId) {
+            if (confirm("Voulez-vous annuler ce QCM ? Il ne sera plus proposé.")) {
+                const canceled = getCanceledQCMs();
+                if (!canceled.includes(qcmId)) {
+                    canceled.push(qcmId);
+                    localStorage.setItem('canceled_qcms', JSON.stringify(canceled));
+                }
+                const el = document.getElementById(`qcm-corr-block-${qcmId}`);
+                if (el) el.remove();
+
+                if (currentUser) {
+                    db.collection(`users/${currentUser.uid}/metadata`).doc('canceled').set({
+                        canceledQcms: canceled,
+                        canceledItems: getCanceledItems(),
+                        userId: currentUser.uid,
+                        syncedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true }).catch(console.error);
+                }
+                afterUserAction();
+            }
+        }
+
+        function cancelItem(itemId) {
+            if (confirm("Annuler cet ITEM ? Il sera neutralisé lors des prochaines sessions.")) {
+                const canceled = getCanceledItems();
+                if (!canceled.includes(itemId)) {
+                    canceled.push(itemId);
+                    localStorage.setItem('canceled_items', JSON.stringify(canceled));
+                }
+                alert("Item neutralisé pour les futures sessions.");
+
+                if (currentUser) {
+                    db.collection(`users/${currentUser.uid}/metadata`).doc('canceled').set({
+                        canceledQcms: getCanceledQCMs(),
+                        canceledItems: canceled,
+                        userId: currentUser.uid,
+                        syncedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true }).catch(console.error);
+                }
+                afterUserAction();
+            }
+        }
+
+        function resetErratums() {
+            if (confirm("Réinitialiser tous les erratums enregistrés ?")) {
+                localStorage.removeItem('canceled_qcms');
+                localStorage.removeItem('canceled_items');
+                if (currentUser) db.collection(`users/${currentUser.uid}/metadata`).doc('canceled').delete().catch(console.error);
+                afterUserAction();
+                location.reload();
+            }
+        }
+
+        function resetErrorLog() {
+            if (confirm("Voulez-vous vraiment vider tout votre carnet d'erreurs ?")) {
+                localStorage.removeItem('digital_error_log');
+                if (currentUser) {
+                    db.collection(`users/${currentUser.uid}/errorLog`).get().then(snapshot => {
+                        const batch = db.batch();
+                        snapshot.forEach(doc => batch.delete(doc.ref));
+                        batch.commit().catch(console.error);
+                    });
+                }
+                afterUserAction();
+                alert("Carnet d'erreurs réinitialisé !");
+            }
+        }
+
+        async function resetStats() {
+            if (!confirm("Réinitialiser toutes les statistiques ?")) return;
+            localStorage.removeItem('qcm_attempts_log');
+
+            if (currentUser) {
+                const snapshot = await db.collection(`users/${currentUser.uid}/qcmAttempts`).get();
+                const batch = db.batch();
+                snapshot.forEach(doc => batch.delete(doc.ref));
+                await batch.commit();
+            }
+
+            afterUserAction();
+            if (typeof loadStatistics === 'function') loadStatistics();
+            renderHomeStats();
+        }
+
+        // =============================================
+        // FIX EXPORT DU CARNET (.TXT)
+        // =============================================
+        function exportErrorLog() {
+            const log = getErrorLog();
+            const allEntries = Object.values(log);
+
+            const errorItems = allEntries.filter(item => item.fp > 0 || item.fn > 0);
+            const luckyGuesses = allEntries.filter(item => (item.fp === 0 && item.fn === 0) && (item.confidence === 'guess' || item.confidence === 'hesitant'));
+
+            if (errorItems.length === 0 && luckyGuesses.length === 0) {
+                alert("Aucune donnée enregistrée dans le carnet pour le moment.");
+                return;
+            }
+
+            errorItems.sort((a, b) => (b.examErrorCount || 0) - (a.examErrorCount || 0));
+
+            let outputText = "PROMPT REVISION IA - CARNET D'ERREURS ET LACUNES ENRICHI\n";
+            outputText += "CONSIGNE POUR L'IA :\n";
+            outputText += "1. Analyse mes erreurs récurrentes et mes bonnes réponses 'Au hasard' ci-dessous.\n";
+            outputText += "2. Priorise les erreurs marquées 'SÛR' (Fausse croyance / Piège critique) et 'AU HASARD' (Lacune totale de cours).\n";
+            outputText += "3. Priorise en priorité absolue les erreurs marquées 'REALISE EN MODE EXAMEN', elles pèsent le plus lourd car commises en conditions réelles.\n";
+            outputText += "4. Pour chaque notion, explique le piège physiologique/clinique et donne une règle de décision rapide.\n\n";
+            outputText += "Légende : FP = Faux Positif, FN = Faux Négatif.\n\n";
+
+            if (errorItems.length > 0) {
+                outputText += "--- HISTORIQUE DES ERREURS ---\n\n";
+                errorItems.forEach(item => {
+                    let errDetails = [];
+                    if (item.fp > 0) errDetails.push(`FP:x${item.fp}`);
+                    if (item.fn > 0) errDetails.push(`FN:x${item.fn}`);
+                    const confLabel = (typeof item.confidence === 'string' && item.confidence) ? ` | Ressenti: [${item.confidence.toUpperCase()}]` : '';
+                    const examFlag = item.examErrorCount > 0 ? ` | ⚠️ REALISE EN MODE EXAMEN x${item.examErrorCount} (PRIORITAIRE)` : '';
+                    outputText += `• [${item.p}] ${item.q}\n  └─ Item: "${item.i}" -> (${errDetails.join(', ')})${confLabel}${examFlag}\n\n`;
+                });
+            }
+
+            if (luckyGuesses.length > 0) {
+                outputText += "--- ⚠️ BONNES RÉPONSES AU HASARD / HÉSITATIONS (À REVOIR) ---\n\n";
+                luckyGuesses.forEach(item => {
+                    outputText += `• [${item.p}] ${item.q}\n  └─ Item: "${item.i}" | Ressenti: [${item.confidence.toUpperCase()}]\n\n`;
+                });
+            }
+
+            const blob = new Blob([outputText], { type: 'text/plain;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `carnet_erreurs_enrichi_${new Date().toISOString().slice(0,10)}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 100);
+        }
+
+        // =============================================
+        // PARSING & CHARGEMENT
+        // =============================================
+        async function loadNode(node, pathParts) {
+            if (Array.isArray(node)) {
+                const chapters = {};
+                for (const file of node) {
+                    try {
+                        const res = await fetch(`QCM/${pathParts.join('/')}/${file}`);
+                        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                        const text = await res.text();
+                        const parsed = parseQCMFile(text, pathParts.join(' > '), file);
+                        if (parsed.length > 0) {
+                            chapters[file.replace('.txt', '').replace(/_/g, ' ')] = parsed;
+                        }
+                    } catch (e) {
+                        console.error(`Erreur chargement fichier: QCM/${pathParts.join('/')}/${file}`, e);
+                    }
+                }
+                return chapters;
+            } else {
+                const sousDossiers = {};
+                for (const key in node) {
+                    sousDossiers[key] = await loadNode(node[key], [...pathParts, key]);
+                }
+                return sousDossiers;
+            }
+        }
+
+        async function loadAllQCM() {
+            const loadingEl = document.getElementById('loadingScreen');
+            try {
+                const configResponse = await fetch('QCM/config.json');
+                if (!configResponse.ok) throw new Error("Impossible de trouver config.json");
+
+                const subjects = await configResponse.json();
+                for (const subject in subjects) {
+                    data[subject] = await loadNode(subjects[subject], [subject]);
+                }
+                buildFlatIndex(data);
+                loadingEl.classList.add('hidden');
+
+                if (!restoreSessionState()) {
+                    displaySubjects();
+                    renderHomeStats();
+                }
+            } catch (e) {
+                console.error("Erreur critique :", e);
+                if (loadingEl) {
+                    loadingEl.innerHTML = `<div class="alert alert-danger">Impossible de charger la base de QCM (config.json manquant ou mal formé).</div>`;
+                }
+            }
+        }
+
+        function getNode(path) {
+            let node = data;
+            for (const key of path) node = node[key];
+            return node;
+        }
+
+        function isLeaf(node) { return Array.isArray(node); }
+
+        // =============================================
+        // INDEX & PARSING (QCM classiques, QCU, QROC, dossiers)
+        // =============================================
+        // Syntaxe d'un fichier .txt (les blocs sont separes par une ligne vide) :
+        //
+        //  QCM classique (format historique, inchange) :
+        //    Intitule de la question
+        //    IMG: chemin/image.png          (optionnel, repetable)
+        //    $a. proposition juste
+        //    b. proposition fausse          (de 2 a 10 propositions)
+        //    EXPL: commentaire affiche a la correction   (optionnel)
+        //    TYPE: QCU                      (optionnel : choix unique, boutons radio, 1 seule juste)
+        //    CALC                           (optionnel : active la calculatrice)
+        //
+        //  QROC (reponse courte) :
+        //    Intitule de la question
+        //    REP: reponse | synonyme | autre forme
+        //
+        //  Dossier :
+        //    @DL Titre du dossier           (ou @DP, @MDP, @KFP)
+        //    Texte de contexte (plusieurs lignes possibles)
+        //    IMG: chemin/image.png          (optionnel)
+        //    <ligne vide>
+        //    questions du dossier (memes blocs que ci-dessus), separees par des lignes vides
+        //    @FIN                           (facultatif : referme le dossier)
+        //
+        const OPTION_REGEX = /^(\$?)([A-Ja-j])[\.\)]\s+(.+)$/;
+        const DOSSIER_TYPES = {
+            DL: 'Dossier Libre (DL)',
+            DP: 'Dossier Progressif (DP)',
+            MDP: 'Mini Dossier Progressif (MDP)',
+            KFP: 'Key Feature Problem (KFP)'
+        };
+        const PROGRESSIVE_TYPES = ['DP', 'MDP', 'KFP'];
+
+        function buildFlatIndex(node) {
+            if (Array.isArray(node)) {
+                node.forEach(u => {
+                    if (u.kind === 'dossier') {
+                        dossiersIndex[u.id] = u;
+                        u.questions.forEach(q => { allQcmsIndex[q.id] = q; });
+                    } else {
+                        allQcmsIndex[u.id] = u;
+                    }
+                });
+            } else {
+                Object.values(node).forEach(child => buildFlatIndex(child));
+            }
+        }
+
+        function parseDirective(line) {
+            const m = line.match(/^(IMG|TYPE|REP|CALC|EXPL|CORR)\s*:\s*(.*)$/i);
+            if (m) return { key: m[1].toUpperCase(), value: m[2].trim() };
+            if (/^CALC$/i.test(line)) return { key: 'CALC', value: '' };
+            return null;
+        }
+
+        function parseDossierHeader(lines, subjectPath, counter) {
+            const m = lines[0].match(/^@(DL|DP|MDP|KFP)\b[\s:\-]*(.*)$/i);
+            const dtype = m[1].toUpperCase();
+            const title = m[2].trim() || `${DOSSIER_TYPES[dtype]} ${counter}`;
+            const d = { kind: 'dossier', dtype, title, subjectPath, context: [], images: [], calc: false, questions: [] };
+            lines.slice(1).forEach(line => {
+                const dir = parseDirective(line);
+                if (dir && dir.key === 'IMG') d.images.push(dir.value);
+                else if (dir && dir.key === 'CALC') d.calc = true;
+                else d.context.push(line);
+            });
+            d.context = d.context.join('\n');
+            d.id = generateCleanId(`${subjectPath}_dossier_${dtype}_${title}`);
+            return d;
+        }
+
+        function parseQuestionBlock(lines, subjectPath, dossier) {
+            const question = lines[0];
+            // Filtre historique, conserve pour les questions isolees uniquement
+            if (!dossier && (question.includes('{') || question.includes(';') || question.includes('<'))) return null;
+
+            const qKey = dossier ? `${dossier.title}_${question}` : question;
+            const q = {
+                kind: 'question', qtype: 'QCM', subjectPath, question,
+                images: [], extra: [], options: [], answers: [], explanation: '', calc: false
+            };
+            let forcedType = null;
+
+            for (let i = 1; i < lines.length; i++) {
+                const line = lines[i];
+                const dir = parseDirective(line);
+                if (dir) {
+                    if (dir.key === 'IMG') q.images.push(dir.value);
+                    else if (dir.key === 'TYPE') forcedType = dir.value.toUpperCase();
+                    else if (dir.key === 'REP') q.answers.push(...dir.value.split('|').map(s => s.trim()).filter(Boolean));
+                    else if (dir.key === 'CALC') q.calc = true;
+                    else if (dir.key === 'EXPL' || dir.key === 'CORR') q.explanation = dir.value;
+                    continue;
+                }
+                const m = line.match(OPTION_REGEX);
+                if (m) {
+                    const text = m[3];
+                    q.options.push({
+                        id: generateCleanId(`${subjectPath}_${qKey}_${text}`),
+                        text,
+                        isCorrect: m[1] === '$'
+                    });
+                } else if (q.options.length === 0 && q.answers.length === 0) {
+                    q.extra.push(line);
+                }
+            }
+
+            if (q.answers.length > 0) {
+                q.qtype = 'QROC';
+                q.options = [];
+            } else {
+                if (q.options.length < 2 || q.options.length > 10) return null;
+                const nCorrect = q.options.filter(o => o.isCorrect).length;
+                if (forcedType === 'QCU' && nCorrect === 1) q.qtype = 'QCU';
+                else if (forcedType === 'QCU') console.warn(`QCU ignore (${nCorrect} reponses justes) : ${question}`);
+            }
+
+            q.image = q.images[0] || null;
+            q.id = generateCleanId(`${subjectPath}_${qKey}`);
+            if (dossier) q.dossierId = dossier.id;
+            return q;
+        }
+
+        function parseQCMFile(content, currentSubjectPath, filename) {
+            const units = [];
+            let dossier = null;
+            let dossierCount = 0;
+            const blocks = content.replace(/\r/g, '').split(/\n\s*\n+/).filter(b => b.trim());
+
+            blocks.forEach(block => {
+                let lines = block.trim().split('\n').map(l => l.trim()).filter(l => l.length > 0);
+                if (lines.length && /^@FIN\b/i.test(lines[0])) {
+                    dossier = null;
+                    lines = lines.slice(1);
+                }
+                if (lines.length === 0) return;
+
+                if (/^@(DL|DP|MDP|KFP)\b/i.test(lines[0])) {
+                    dossier = parseDossierHeader(lines, currentSubjectPath, ++dossierCount);
+                    units.push(dossier);
+                    return;
+                }
+
+                const q = parseQuestionBlock(lines, currentSubjectPath, dossier);
+                if (!q) return;
+                if (dossier) dossier.questions.push(q);
+                else units.push(q);
+            });
+
+            return units.filter(u => u.kind !== 'dossier' || u.questions.length > 0);
+        }
+
+        // =============================================
+        // SELECTION DES QUESTIONS
+        // =============================================
+        function unitQuestionCount(u) { return u.kind === 'dossier' ? u.questions.length : 1; }
+
+        function getAvailableUnits(node) {
+            const canceled = getCanceledQCMs();
+            const out = [];
+            node.forEach(u => {
+                if (u.kind === 'dossier') {
+                    const qs = u.questions.filter(q => !canceled.includes(q.id));
+                    if (qs.length) out.push(qs.length === u.questions.length ? u : { ...u, questions: qs });
+                } else if (!canceled.includes(u.id)) {
+                    out.push(u);
+                }
+            });
+            return out;
+        }
+
+        // Un dossier n'est jamais coupe : on ajoute des unites jusqu'a atteindre le nombre demande
+        function pickUnits(units, size) {
+            const picked = [];
+            let count = 0;
+            for (const u of shuffle(units)) {
+                if (count >= size) break;
+                picked.push(u);
+                count += unitQuestionCount(u);
+            }
+            return picked;
+        }
+
+        function flattenUnits(units) {
+            const out = [];
+            units.forEach(u => {
+                const qs = u.kind === 'dossier' ? u.questions : [u];
+                qs.forEach(q => out.push({ ...q, options: shuffle(q.options) }));
+            });
+            return out;
+        }
+
+        function unitsFromQuestions(qs) {
+            const canceled = getCanceledQCMs();
+            const seen = new Set();
+            const units = [];
+            qs.forEach(q => {
+                if (q.dossierId) {
+                    if (seen.has(q.dossierId)) return;
+                    seen.add(q.dossierId);
+                    const d = dossiersIndex[q.dossierId];
+                    const avail = d.questions.filter(x => !canceled.includes(x.id));
+                    if (avail.length) units.push({ ...d, questions: avail });
+                } else {
+                    units.push(q);
+                }
+            });
+            return units;
+        }
+
+        // =============================================
+        // CHRONO D'EXAMEN
+        // =============================================
+        function clearExamTimer() {
+            if (examTimerInterval) clearInterval(examTimerInterval);
+            examTimerInterval = null;
+            examEndTime = null;
+            hideExamTimerWidget();
+        }
+
+        function hideExamTimerWidget() {
+            const widget = document.getElementById('examTimerWidget');
+            if (widget) widget.classList.add('hidden');
+            document.body.classList.remove('exam-active');
+        }
+
+        function toggleExamTimerCollapse() {
+            const widget = document.getElementById('examTimerWidget');
+            const collapsed = widget.classList.toggle('collapsed');
+            localStorage.setItem('examTimerCollapsed', collapsed ? '1' : '0');
+        }
+
+        function startExamTimer(endTime) {
+            if (!examMode) { hideExamTimerWidget(); return; }
+
+            examEndTime = endTime;
+            const widget = document.getElementById('examTimerWidget');
+            widget.classList.remove('hidden');
+            document.body.classList.add('exam-active');
+            if (localStorage.getItem('examTimerCollapsed') === '1') widget.classList.add('collapsed');
+            updateExamTimerDisplay();
+            if (examTimerInterval) clearInterval(examTimerInterval);
+            examTimerInterval = setInterval(() => {
+                const remaining = examEndTime - Date.now();
+                if (remaining <= 0) {
+                    clearInterval(examTimerInterval);
+                    examTimerInterval = null;
+                    document.getElementById('examTimerDisplay').textContent = "00:00";
+                    alert("Temps écoulé, validation du test...");
+                    validateFullSession();
+                    return;
+                }
+                updateExamTimerDisplay();
+            }, 1000);
+        }
+
+        function updateExamTimerDisplay() {
+            const remaining = Math.max(0, examEndTime - Date.now());
+            const m = Math.floor(remaining / 60000);
+            const s = Math.floor((remaining % 60000) / 1000);
+            const el = document.getElementById('examTimerDisplay');
+            if (el) {
+                el.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                el.classList.toggle('low-time', remaining > 0 && remaining < 60000);
+            }
+        }
+
+        // =============================================
+        // CHRONO PAR QUESTION (duree jusqu'a la premiere reponse)
+        // =============================================
+        function startQuestionTimer(qIdx) {
+            currentQuestionIndex = qIdx;
+            const q = currentSession[qIdx];
+            if (!q || isLocked(qIdx)) return;
+            if (sessionTimes[q.id] !== undefined || questionStartTimes[qIdx]) return;
+            questionStartTimes[qIdx] = Date.now();
+        }
+
+        function stopQuestionTimer(qIdx) {
+            const start = questionStartTimes[qIdx];
+            const q = currentSession[qIdx];
+            if (!start || !q) return;
+            sessionTimes[q.id] = (Date.now() - start) / 1000;
+            delete questionStartTimes[qIdx];
+        }
+
+        function focusQuestion(qIdx) {
+            if (currentQuestionIndex !== null && currentQuestionIndex !== qIdx) stopQuestionTimer(currentQuestionIndex);
+            startQuestionTimer(qIdx);
+        }
+
+        // =============================================
+        // ETAT DE LA SESSION
+        // =============================================
+        function resetSessionState() {
+            sessionAnswers = {};
+            sessionSaved = {};
+            sessionFlags = {};
+            sessionTimes = {};
+            sessionConfidence = {};
+            questionStartTimes = {};
+            dpValidated = [];
+            currentQuestionIndex = null;
+        }
+
+        function dossierOf(q) { return q && q.dossierId ? dossiersIndex[q.dossierId] : null; }
+
+        function isProgressiveQ(qIdx) {
+            const d = dossierOf(currentSession[qIdx]);
+            return dpMode || (d && PROGRESSIVE_TYPES.includes(d.dtype));
+        }
+
+        // Index de la question qui doit etre validee avant de deverrouiller celle-ci
+        function prevSeqIdx(qIdx) {
+            if (qIdx === 0) return null;
+            if (dpMode) return qIdx - 1;
+            const q = currentSession[qIdx];
+            const d = dossierOf(q);
+            if (d && PROGRESSIVE_TYPES.includes(d.dtype) && currentSession[qIdx - 1].dossierId === q.dossierId) return qIdx - 1;
+            return null;
+        }
+
+        function isLocked(qIdx) {
+            const p = prevSeqIdx(qIdx);
+            return p !== null && !dpValidated[p];
+        }
+
+        function getAnswer(qIdx) {
+            const q = currentSession[qIdx];
+            if (q.qtype === 'QROC') return sessionAnswers[qIdx] || '';
+            return sessionAnswers[qIdx] || [];
+        }
+
+        function isAnswered(qIdx) {
+            const a = getAnswer(qIdx);
+            return currentSession[qIdx].qtype === 'QROC' ? a.trim().length > 0 : a.length > 0;
+        }
+
+        function questionStateLabel(qIdx) {
+            if (isLocked(qIdx)) return 'Pas encore répondu';
+            if (isProgressiveQ(qIdx)) return dpValidated[qIdx] ? 'Terminé' : 'Incomplet';
+            if (!isAnswered(qIdx)) return 'Pas encore répondu';
+            const d = dossierOf(currentSession[qIdx]);
+            if (d && d.dtype === 'DL') return sessionSaved[qIdx] ? 'Réponse enregistrée' : 'Réponse non enregistrée';
+            return 'Réponse enregistrée';
+        }
+
+        let saveCloudTimer = null;
+        function saveSessionState() {
+            if (currentSession.length === 0) return;
+
+            const state = {
+                session: currentSession.map(q => {
+                    const base = allQcmsIndex[q.id];
+                    return { id: q.id, order: q.options.map(o => base.options.indexOf(o)) };
+                }),
+                answers: sessionAnswers,
+                saved: sessionSaved,
+                flags: sessionFlags,
+                times: sessionTimes,
+                confidence: sessionConfidence,
+                dpValidated: [...dpValidated],
+                examMode, dpMode, examEndTime,
+                startTime: sessionStartTime
+            };
+            const clean = JSON.parse(JSON.stringify(state));
+            localStorage.setItem('currentSessionState', JSON.stringify(clean));
+
+            if (currentUser) {
+                clearTimeout(saveCloudTimer);
+                saveCloudTimer = setTimeout(() => {
+                    if (!currentUser || currentSession.length === 0) return;
+                    db.collection(`users/${currentUser.uid}/metadata`).doc('currentSession').set({
+                        ...clean,
+                        userId: currentUser.uid,
+                        syncedAt: firebase.firestore.FieldValue.serverTimestamp()
+                    }).catch(console.error);
+                }, 1500);
+            }
+        }
+
+        function restoreSessionState() {
+            const saved = localStorage.getItem('currentSessionState');
+            if (!saved) return false;
+
+            try {
+                const state = JSON.parse(saved);
+                const list = state.session || [];
+                if (list.length === 0 || list.some(s => !allQcmsIndex[s.id])) {
+                    localStorage.removeItem('currentSessionState');
+                    return false;
+                }
+
+                currentSession = list.map(s => {
+                    const base = allQcmsIndex[s.id];
+                    let options = null;
+                    if (Array.isArray(s.order) && s.order.length === base.options.length) {
+                        const re = s.order.map(i => base.options[i]);
+                        if (re.every(Boolean)) options = re;
+                    }
+                    return { ...base, options: options || shuffle(base.options) };
+                });
+
+                resetSessionState();
+                sessionAnswers = state.answers || {};
+                sessionSaved = state.saved || {};
+                sessionFlags = state.flags || {};
+                sessionTimes = state.times || {};
+                sessionConfidence = state.confidence || {};
+                dpValidated = Array.isArray(state.dpValidated) && state.dpValidated.length === currentSession.length
+                    ? state.dpValidated : new Array(currentSession.length).fill(false);
+                examMode = !!state.examMode;
+                dpMode = !!state.dpMode;
+                sessionStartTime = state.startTime || Date.now();
+                sessionValidated = false;
+
+                ['homeScreen', 'chapterScreen', 'qcmScreen', 'statsScreen', 'correctionScreen'].forEach(id => {
+                    document.getElementById(id).classList.add('hidden');
+                });
+                showSessionScreen();
+                if (examMode && state.examEndTime) startExamTimer(state.examEndTime);
+                return true;
+            } catch (e) {
+                console.error("Restauration de session impossible :", e);
+                localStorage.removeItem('currentSessionState');
+                return false;
+            }
+        }
+
+        // =============================================
+        // LANCEMENT D'UNE SESSION
+        // =============================================
+        function startSession() {
+            const node = getNode(currentPath);
+            const available = getAvailableUnits(node);
+            const totalQuestions = available.reduce((acc, u) => acc + unitQuestionCount(u), 0);
+
+            if (available.length === 0) {
+                alert("Aucune question disponible dans ce chapitre.");
+                return;
+            }
+
+            const sizeInput = parseInt(document.getElementById('sessionSize').value, 10);
+            const requestedSize = isNaN(sizeInput) || sizeInput < 1 ? 10 : sizeInput;
+            const size = Math.min(requestedSize, totalQuestions);
+
+            const examModeChecked = document.getElementById('examModeToggle').checked;
+            const dpModeChecked = document.getElementById('dpModeToggle').checked;
+            let examDuration = null;
+            if (examModeChecked) {
+                const durInput = parseInt(document.getElementById('examDurationInput').value, 10);
+                examDuration = isNaN(durInput) || durInput < 1 ? 30 : durInput;
+            }
+
+            launchSession(pickUnits(available, size), {
+                examMode: examModeChecked,
+                dpMode: dpModeChecked,
+                examDuration
+            });
+        }
+
+        function toggleExamDurationInput() {
+            const checked = document.getElementById('examModeToggle').checked;
+            document.getElementById('examDurationWrapper').classList.toggle('hidden', !checked);
+        }
+
+        function launchSession(units, opts = {}) {
+            clearExamTimer();
+            ['homeScreen', 'chapterScreen', 'qcmScreen', 'statsScreen', 'correctionScreen'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            examMode = !!opts.examMode;
+            dpMode = !!opts.dpMode;
+            sessionValidated = false;
+
+            resetSessionState();
+            currentSession = flattenUnits(units);
+            dpValidated = new Array(currentSession.length).fill(false);
+            sessionStartTime = Date.now();
+
+            showSessionScreen();
+
+            if (examMode && opts.examDuration) startExamTimer(Date.now() + opts.examDuration * 60000);
+            else hideExamTimerWidget();
+
+            saveSessionState();
+            window.scrollTo(0, 0);
+        }
+
+        function startErrorReviewSession() {
+            if (!currentUser) {
+                alert("Connectez-vous pour utiliser cette fonctionnalité.");
+                return;
+            }
+
+            const errorLog = getErrorLog();
+            const errorIds = [...new Set(Object.values(errorLog).filter(e => e.fp > 0 || e.fn > 0).map(e => e.qcmId))];
+            const canceledQCMs = getCanceledQCMs();
+
+            const qcms = errorIds.map(id => allQcmsIndex[id]).filter(q => q && !canceledQCMs.includes(q.id));
+
+            if (qcms.length === 0) {
+                alert("Aucune erreur à réviser !");
+                return;
+            }
+
+            document.getElementById('homeScreen').classList.add('hidden');
+            launchSession(shuffle(unitsFromQuestions(qcms)));
+        }
+
+        function abandonSession() {
+            if (!confirm("Quitter la série sans la corriger ? Vos réponses seront perdues.")) return;
+            clearExamTimer();
+            clearTimeout(saveCloudTimer);
+            currentSession = [];
+            resetSessionState();
+            localStorage.removeItem('currentSessionState');
+            if (currentUser) {
+                db.collection(`users/${currentUser.uid}/metadata`).doc('currentSession').delete().catch(console.error);
+            }
+            document.getElementById('questionsContainer').innerHTML = '';
+            showHomeScreen();
+        }
+
+        // =============================================
+        // AFFICHAGE DE LA SESSION (style UNESS)
+        // =============================================
+        function renderImages(images) {
+            return (images || []).map(src =>
+                `<img class="q-img" src="${escapeHTML(src)}" alt="" onclick="openLightbox(this.src)">`
+            ).join('');
+        }
+
+        function renderQText(q) {
+            return `
+            <div class="qtext">
+                ${renderImages(q.images)}
+                <p>${escapeHTML(q.question)}</p>
+                ${(q.extra || []).map(l => `<p>${escapeHTML(l)}</p>`).join('')}
+            </div>`;
+        }
+
+        function renderDossierHead(d) {
+            return `
+            <div class="que dossier-head">
+                <div class="info"><h3 class="no">Description</h3></div>
+                <div class="content">
+                    <div class="formulation clearfix">
+                        <div class="dossier-title">${escapeHTML(d.title)} <span class="badge bg-secondary">${d.dtype}</span></div>
+                        ${renderImages(d.images)}
+                        <div class="dossier-context">${escapeHTML(d.context)}</div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function renderQuestionHTML(qIdx) {
+            const q = currentSession[qIdx];
+            const d = dossierOf(q);
+            const locked = isLocked(qIdx);
+            const validated = !!dpValidated[qIdx];
+            const flagged = !!sessionFlags[qIdx];
+            const stats = getQcmStats(q.id);
+
+            const info = `
+            <div class="info">
+                <h3 class="no">Question <span class="qno">${qIdx + 1}</span></h3>
+                <div class="state">${questionStateLabel(qIdx)}</div>
+                <div class="grade">Noté sur 1,00</div>
+                <a href="#" class="flag-link ${flagged ? 'flagged' : ''}" onclick="toggleFlag(${qIdx}); return false;">
+                    <i class="fa-${flagged ? 'solid' : 'regular'} fa-flag"></i> ${flagged ? 'Question marquée' : 'Marquer la question'}
+                </a>
+                ${!examMode && !locked ? `<div><span class="badge bg-${stats.cls}">${stats.label}</span></div>` : ''}
+            </div>`;
+
+            if (locked) {
+                return `
+                <div class="que sngmultichoice" id="question-${qIdx}">
+                    ${info}
+                    <div class="content">
+                        <div class="formulation locked-msg">Cette question ne peut pas être tentée avant que la question précédente ait reçu une réponse.</div>
+                    </div>
+                </div>`;
+            }
+
+            const canceledItems = getCanceledItems();
+            let answerHTML = '';
+            if (q.qtype === 'QROC') {
+                answerHTML = `
+                <div class="qroc-row">
+                    <label for="q${qIdx}_txt">Réponse :</label>
+                    <input type="text" class="form-control form-control-sm" id="q${qIdx}_txt" autocomplete="off"
+                           value="${escapeHTML(getAnswer(qIdx))}" ${validated ? 'disabled' : ''}
+                           oninput="onQrocInput(${qIdx}, this.value)"
+                           onkeydown="if (event.key === 'Enter') { event.preventDefault(); onEnterKey(${qIdx}); }">
+                </div>`;
+            } else {
+                const inputType = q.qtype === 'QCU' ? 'radio' : 'checkbox';
+                const sel = getAnswer(qIdx);
+                answerHTML = `
+                <fieldset class="ablock">
+                    <legend class="prompt">Réponse</legend>
+                    <div class="answer">
+                        ${q.options.map((opt, oIdx) => {
+                            const isCanceled = canceledItems.includes(opt.id);
+                            const disabled = isCanceled || validated;
+                            return `
+                            <div class="${oIdx % 2 === 0 ? 'r0' : 'r1'} align-items-center">
+                                <input type="${inputType}" name="q${qIdx}" id="q${qIdx}_o${oIdx}" ${sel.includes(oIdx) ? 'checked' : ''} ${disabled ? 'disabled' : ''}
+                                       onchange="onChoiceChange(${qIdx}, ${oIdx}, this)">
+                                <label for="q${qIdx}_o${oIdx}" data-region="answer-label" class="${isCanceled ? 'item-canceled' : ''}">
+                                    <span class="answernumber">${String.fromCharCode(97 + oIdx)}. </span>
+                                    <div class="flex-fill ml-1"><p>${escapeHTML(opt.text)} ${isCanceled ? '<strong class="text-danger">(ANNULÉ)</strong>' : ''}</p></div>
+                                </label>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                    ${q.qtype === 'QCU' && !validated ? `<a href="#" class="clear-choice" onclick="clearChoice(${qIdx}); return false;">Effacer mon choix</a>` : ''}
+                </fieldset>`;
+            }
+
+            let actions = '';
+            if (isProgressiveQ(qIdx) && !validated) {
+                actions = `<button type="button" class="btn btn-save" onclick="validateQuestion(${qIdx})">Valider</button>`;
+            } else if (d && d.dtype === 'DL') {
+                actions = `<button type="button" class="btn btn-save" onclick="saveQuestionDL(${qIdx})">Enregistrer</button>`;
+            }
+
+            const confLevels = [['sure', '🎯 Sûr', 'success'], ['hesitant', '🤔 Hésitant', 'warning'], ['guess', '🎲 Au hasard', 'danger']];
+            const confidenceHTML = examMode ? '' : `
+            <div class="confidence-selector mt-3 pt-2 border-top">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <small class="fw-bold text-secondary"><i class="fa-solid fa-brain"></i> Ressenti :</small>
+                    <div class="btn-group btn-group-sm" role="group">
+                        ${confLevels.map(([lvl, label, color]) => `
+                        <input type="radio" class="btn-check" name="conf_${qIdx}" id="conf_${lvl}_${qIdx}" autocomplete="off"
+                               ${sessionConfidence[q.id] === lvl ? 'checked' : ''} ${validated ? 'disabled' : ''}
+                               onchange="setConfidence('${q.id}', '${lvl}')">
+                        <label class="btn btn-outline-${color}" for="conf_${lvl}_${qIdx}">${label}</label>`).join('')}
+                    </div>
+                </div>
+            </div>`;
+
+            return `
+            <div class="que sngmultichoice deferredfeedback" id="question-${qIdx}" onclick="focusQuestion(${qIdx})">
+                ${info}
+                <div class="content">
+                    <div class="formulation clearfix">
+                        ${renderQText(q)}
+                        ${answerHTML}
+                        ${actions ? `<div class="q-actions">${actions}<span class="q-error" id="qerr-${qIdx}"></span></div>` : ''}
+                    </div>
+                    ${confidenceHTML}
+                </div>
+            </div>`;
+        }
+
+        function renderSessionScreen() {
+            const container = document.getElementById('questionsContainer');
+            let html = '';
+            let lastDossier = null;
+            currentSession.forEach((q, i) => {
+                if (q.dossierId !== lastDossier) {
+                    lastDossier = q.dossierId;
+                    if (q.dossierId) html += renderDossierHead(dossiersIndex[q.dossierId]);
+                }
+                html += renderQuestionHTML(i);
+            });
+            container.innerHTML = html;
+        }
+
+        function showSessionScreen() {
+            document.getElementById('sessionScreen').classList.remove('hidden');
+            renderSessionScreen();
+            renderSessionTitle();
+            updateCalcBlock();
+            refreshNav();
+            const first = currentSession.findIndex((q, i) => !isLocked(i) && !isAnswered(i));
+            startQuestionTimer(first >= 0 ? first : 0);
+        }
+
+        function renderSessionTitle() {
+            const ids = [...new Set(currentSession.map(q => q.dossierId || null))];
+            const el = document.getElementById('sessionTitle');
+            if (ids.length === 1 && ids[0]) {
+                el.innerHTML = `<h3>${escapeHTML(DOSSIER_TYPES[dossiersIndex[ids[0]].dtype])}</h3>`;
+            } else {
+                el.innerHTML = '';
+            }
+        }
+
+        function refreshQuestion(qIdx) {
+            const el = document.getElementById(`question-${qIdx}`);
+            if (el) el.outerHTML = renderQuestionHTML(qIdx);
+        }
+
+        function updateStateText(qIdx) {
+            const el = document.querySelector(`#question-${qIdx} .state`);
+            if (el) el.textContent = questionStateLabel(qIdx);
+        }
+
+        function showQuestionError(qIdx, msg) {
+            const el = document.getElementById(`qerr-${qIdx}`);
+            if (el) el.textContent = msg;
+        }
+
+        function refreshNav() {
+            const grid = document.getElementById('navGrid');
+            if (!grid) return;
+            grid.innerHTML = currentSession.map((q, i) => {
+                const locked = isLocked(i);
+                const cls = ['nav-sq', !locked && isAnswered(i) ? 'answered' : '', sessionFlags[i] ? 'flagged' : '', locked ? 'locked' : ''].join(' ');
+                return `<button type="button" class="${cls}" onclick="goToQuestion(${i})" title="Question ${i + 1}">
+                    <span class="nsq-n">${i + 1}</span>${locked ? '<i class="fa-solid fa-lock"></i>' : ''}<span class="nsq-bar"></span>
+                </button>`;
+            }).join('');
+        }
+
+        function goToQuestion(qIdx) {
+            if (isLocked(qIdx)) return;
+            const el = document.getElementById(`question-${qIdx}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            focusQuestion(qIdx);
+            document.getElementById('navDrawer').classList.remove('open');
+        }
+
+        function toggleNavDrawer() {
+            document.getElementById('navDrawer').classList.toggle('open');
+        }
+
+        // =============================================
+        // INTERACTIONS
+        // =============================================
+        function onChoiceChange(qIdx, oIdx, el) {
+            const q = currentSession[qIdx];
+            if (q.qtype === 'QCU') {
+                sessionAnswers[qIdx] = [oIdx];
+            } else {
+                const set = new Set(sessionAnswers[qIdx] || []);
+                if (el.checked) set.add(oIdx); else set.delete(oIdx);
+                sessionAnswers[qIdx] = [...set].sort((a, b) => a - b);
+            }
+            onAnswerChanged(qIdx);
+        }
+
+        function onQrocInput(qIdx, value) {
+            sessionAnswers[qIdx] = value;
+            onAnswerChanged(qIdx);
+        }
+
+        function onAnswerChanged(qIdx) {
+            sessionSaved[qIdx] = false;
+            stopQuestionTimer(qIdx);
+            showQuestionError(qIdx, '');
+            updateStateText(qIdx);
+            refreshNav();
+            saveSessionState();
+        }
+
+        function clearChoice(qIdx) {
+            sessionAnswers[qIdx] = [];
+            onAnswerChanged(qIdx);
+            refreshQuestion(qIdx);
+        }
+
+        function onEnterKey(qIdx) {
+            if (isProgressiveQ(qIdx) && !dpValidated[qIdx]) validateQuestion(qIdx);
+            else if (dossierOf(currentSession[qIdx])?.dtype === 'DL') saveQuestionDL(qIdx);
+        }
+
+        function toggleFlag(qIdx) {
+            sessionFlags[qIdx] = !sessionFlags[qIdx];
+            refreshQuestion(qIdx);
+            refreshNav();
+            saveSessionState();
+        }
+
+        function saveQuestionDL(qIdx) {
+            if (!isAnswered(qIdx)) {
+                showQuestionError(qIdx, "Aucune réponse à enregistrer.");
+                return;
+            }
+            sessionSaved[qIdx] = true;
+            stopQuestionTimer(qIdx);
+            updateStateText(qIdx);
+            showQuestionError(qIdx, "Enregistré");
+            const el = document.getElementById(`qerr-${qIdx}`);
+            if (el) el.classList.add('ok');
+            refreshNav();
+            saveSessionState();
+        }
+
+        function validateQuestion(qIdx) {
+            if (!isAnswered(qIdx)) {
+                showQuestionError(qIdx, "Vous devez répondre à la question avant de valider.");
+                return;
+            }
+            stopQuestionTimer(qIdx);
+            dpValidated[qIdx] = true;
+            refreshQuestion(qIdx);
+
+            const next = qIdx + 1;
+            if (next < currentSession.length && prevSeqIdx(next) === qIdx) {
+                refreshQuestion(next);
+                startQuestionTimer(next);
+            }
+            refreshNav();
+            saveSessionState();
+            afterUserAction();
+        }
+
+        // =============================================
+        // CALCULATRICE, ZOOM IMAGE, RECAPITULATIF
+        // =============================================
+        function updateCalcBlock() {
+            const on = currentSession.some(q => q.calc || (dossierOf(q) && dossierOf(q).calc));
+            const el = document.getElementById('calcBlock');
+            if (!el) return;
+            el.innerHTML = on ? `
+                <div class="fw-bold mb-2"><i class="fa-solid fa-calculator"></i> Calculatrice</div>
+                <input type="text" id="calcInput" class="form-control form-control-sm" placeholder="ex : (12,5 * 3) / 2"
+                       autocomplete="off" onkeydown="if (event.key === 'Enter') computeCalc()">
+                <div id="calcResult" class="calc-result"></div>`
+                : "La calculatrice n'est pas activée.";
+        }
+
+        function computeCalc() {
+            const input = document.getElementById('calcInput');
+            const out = document.getElementById('calcResult');
+            const raw = input.value.trim().replace(/,/g, '.').replace(/\^/g, '**').replace(/×/g, '*').replace(/÷/g, '/');
+            if (!raw) { out.textContent = ''; return; }
+            if (!/^[0-9+\-*\/().%\s]+$/.test(raw)) { out.textContent = 'Expression invalide'; return; }
+            try {
+                const r = Function('"use strict"; return (' + raw + ')')();
+                out.textContent = Number.isFinite(r) ? '= ' + String(+r.toPrecision(10)).replace('.', ',') : 'Erreur';
+            } catch (e) {
+                out.textContent = 'Erreur';
+            }
+        }
+
+        function openLightbox(src) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+
+        function openFinishSummary() {
+            const unanswered = currentSession.filter((q, i) => !isAnswered(i)).length;
+            const rows = currentSession.map((q, i) => `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td>${questionStateLabel(i)}</td>
+                    <td>${sessionFlags[i] ? '<i class="fa-solid fa-flag text-danger"></i>' : ''}</td>
+                </tr>`).join('');
+            document.getElementById('finishSummaryBody').innerHTML = `
+                <table class="table table-sm mb-3">
+                    <thead><tr><th>Question</th><th>État</th><th></th></tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+                <p class="mb-0 ${unanswered ? 'text-danger fw-bold' : 'text-muted'}">
+                    ${unanswered ? `Il reste ${unanswered} question(s) sans réponse.` : 'Toutes les questions ont une réponse.'}
+                    Une fois le test terminé, vous ne pourrez plus modifier vos réponses.
+                </p>`;
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('finishModal')).show();
+        }
+
+        // =============================================
+        // NOTATION
+        // =============================================
+        function normalizeText(s) {
+            return String(s || '').toLowerCase()
+                .replace(/œ/g, 'oe').replace(/æ/g, 'ae')
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9% ]+/g, ' ').replace(/\s+/g, ' ').trim();
+        }
+
+        function checkQroc(q, answer) {
+            const a = normalizeText(answer);
+            if (!a) return false;
+            return q.answers.some(acc => normalizeText(acc) === a);
+        }
+
+        function scoreQuestion(q, answer) {
+            if (q.qtype === 'QROC') return checkQroc(q, answer) ? 1 : 0;
+            if (q.qtype === 'QCU') {
+                const correctIdx = q.options.findIndex(o => o.isCorrect);
+                return (answer.length === 1 && answer[0] === correctIdx) ? 1 : 0;
+            }
+            return calculateEDNPoints(answer, q.options);
+        }
+
+        function logQuestionErrors(q, answer, points) {
+            if (q.qtype === 'QROC') {
+                if (points < 1) logItemResult(q.subjectPath, q.question, `Réponse attendue : ${q.answers.join(' / ')}`, 'false_negative', q.id, examMode);
+                return;
+            }
+            const canceled = getCanceledItems();
+            q.options.forEach((opt, oIdx) => {
+                if (canceled.includes(opt.id)) return;
+                const checked = answer.includes(oIdx);
+                if (checked && !opt.isCorrect) logItemResult(q.subjectPath, q.question, opt.text, 'false_positive', q.id, examMode);
+                else if (!checked && opt.isCorrect) logItemResult(q.subjectPath, q.question, opt.text, 'false_negative', q.id, examMode);
+            });
+            // Bonne reponse mais sans certitude : alimente la section "au hasard / hesitations" de l'export
+            if (points === 1 && (sessionConfidence[q.id] === 'guess' || sessionConfidence[q.id] === 'hesitant')) {
+                logItemResult(q.subjectPath, q.question, '(question réussie avec incertitude)', 'ok', q.id, examMode);
+            }
+        }
+
+        // =============================================
+        // VALIDATION COMPLETE DE LA SESSION & CORRECTION
+        // =============================================
+        function validateFullSession() {
+            if (sessionValidated) return;
+            sessionValidated = true;
+            clearTimeout(saveCloudTimer);
+            Object.keys(questionStartTimes).forEach(i => stopQuestionTimer(parseInt(i, 10)));
+
+            const modalEl = document.getElementById('finishModal');
+            if (modalEl && window.bootstrap) {
+                const m = bootstrap.Modal.getInstance(modalEl);
+                if (m) m.hide();
+            }
+
+            let totalEdnPoints = 0;
+            const results = currentSession.map((q, qIdx) => {
+                const answer = getAnswer(qIdx);
+                const points = scoreQuestion(q, answer);
+                totalEdnPoints += points;
+
+                logQuestionErrors(q, answer, points);
+
+                const d = dossierOf(q);
+                saveAttempt({
+                    qcmId: q.id,
+                    correct: points === 1,
+                    ednPoints: points,
+                    confidence: sessionConfidence[q.id] || null,
+                    durationSeconds: sessionTimes[q.id] ?? null,
+                    examMode: examMode,
+                    dpMode: dpMode,
+                    date: new Date().toISOString(),
+                    subjectPath: q.subjectPath,
+                    qtype: q.qtype,
+                    dossier: d ? d.dtype : null
+                });
+
+                return { q, answer, points };
+            });
+
+            const count = currentSession.length;
+            const noteSur20 = ((totalEdnPoints / count) * 20).toFixed(2);
+
+            document.getElementById('sessionScreen').classList.add('hidden');
+            document.getElementById('correctionScreen').classList.remove('hidden');
+
+            document.getElementById('score').innerHTML = `
+                <div class="mb-1">Note EDN : <span class="text-${noteSur20 >= 14 ? 'success' : noteSur20 >= 10 ? 'warning' : 'danger'}">${noteSur20} / 20</span></div>
+                <div style="font-size: 0.9rem; font-weight: normal;" class="text-muted">Total EDN : ${totalEdnPoints.toFixed(1)} / ${count} pt(s)</div>
+            `;
+
+            let html = '';
+            let lastDossier = null;
+            results.forEach((r, idx) => {
+                if (r.q.dossierId !== lastDossier) {
+                    lastDossier = r.q.dossierId;
+                    if (r.q.dossierId) html += renderDossierHead(dossiersIndex[r.q.dossierId]);
+                }
+                html += renderCorrectedQuestion(r, idx);
+            });
+            document.getElementById('correctionDetails').innerHTML = html;
+            document.getElementById('questionsContainer').innerHTML = '';
+
+            currentSession = [];
+            resetSessionState();
+            clearExamTimer();
+            localStorage.removeItem('currentSessionState');
+
+            if (currentUser) {
+                db.collection(`users/${currentUser.uid}/metadata`).doc('currentSession').delete().catch(console.error);
+            }
+
+            afterUserAction();
+            window.scrollTo(0, 0);
+        }
+
+        function renderCorrectedQuestion(r, idx) {
+            const q = r.q;
+            const pts = r.points;
+            const n = q.options.length;
+
+            let stateClass = 'incorrect';
+            let stateLabel = '0 point';
+            if (pts === 1) { stateClass = 'correct'; stateLabel = q.qtype === 'QCM' ? `1 pt (${n}/${n})` : '1 pt'; }
+            else if (pts === 0.5) { stateClass = 'partiallycorrect'; stateLabel = `0.5 pt (${n - 1}/${n})`; }
+            else if (pts === 0.2) { stateClass = 'partiallycorrect'; stateLabel = `0.2 pt (${n - 2}/${n})`; }
+
+            let answerHTML = '';
+            let outcome = '';
+            if (q.qtype === 'QROC') {
+                const ok = pts === 1;
+                answerHTML = `
+                <div class="qroc-row">
+                    <span class="fw-bold">Réponse :</span>
+                    <span class="qroc-given ${ok ? 'correct' : 'incorrect'}">${r.answer.trim() ? escapeHTML(r.answer) : '(vide)'}</span>
+                    <i class="icon fa-solid ${ok ? 'fa-check text-success' : 'fa-xmark text-danger'}"></i>
+                </div>`;
+                outcome = `<i class="fa-solid fa-lightbulb"></i> Réponse(s) acceptée(s) : ${q.answers.map(escapeHTML).join(' / ')}`;
+            } else {
+                const canceled = getCanceledItems();
+                const inputType = q.qtype === 'QCU' ? 'radio' : 'checkbox';
+                answerHTML = `
+                <fieldset class="ablock">
+                    <legend class="prompt">Réponse</legend>
+                    <div class="answer">
+                        ${q.options.map((opt, oIdx) => {
+                            const sel = r.answer.includes(oIdx);
+                            let cls = '';
+                            if (canceled.includes(opt.id)) cls = 'item-canceled';
+                            else if (sel && opt.isCorrect) cls = 'correct';
+                            else if (sel && !opt.isCorrect) cls = 'incorrect';
+                            else if (!sel && opt.isCorrect) cls = 'correctnotchecked';
+                            return `
+                            <div class="${oIdx % 2 === 0 ? 'r0' : 'r1'} ${cls}">
+                                <input type="${inputType}" ${sel ? 'checked' : ''} disabled>
+                                <label data-region="answer-label">
+                                    <span class="answernumber">${String.fromCharCode(97 + oIdx)}. </span>
+                                    <div class="flex-fill ml-1">
+                                        <p>${escapeHTML(opt.text)} ${opt.isCorrect ? '<i class="icon fa-solid fa-check"></i>' : ''}</p>
+                                    </div>
+                                </label>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                </fieldset>`;
+                const letters = q.options.map((o, i) => o.isCorrect ? String.fromCharCode(97 + i) : null).filter(Boolean);
+                outcome = `<i class="fa-solid fa-lightbulb"></i> Réponses correctes : ${letters.length ? letters.join(', ') : 'aucune'}`;
+            }
+
+            return `
+            <div class="que sngmultichoice" id="qcm-corr-block-${q.id}">
+                <div class="info">
+                    <h3 class="no">Question <span class="qno">${idx + 1}</span></h3>
+                    <div class="grade">Barème EDN</div>
+                    <div class="correctness ${stateClass}">${stateLabel}</div>
+                </div>
+                <div class="content">
+                    <div class="formulation clearfix">
+                        ${renderQText(q)}
+                        ${answerHTML}
+                        <div class="outcome">${outcome}</div>
+                        ${q.explanation ? `<div class="outcome explanation"><i class="fa-solid fa-circle-info"></i> ${escapeHTML(q.explanation)}</div>` : ''}
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        function backToQCMScreen() {
+            document.getElementById('correctionScreen').classList.add('hidden');
+            if (currentPath.length === 0) { showHomeScreen(); return; }
+            document.getElementById('qcmScreen').classList.remove('hidden');
+        }
+
+        function backToChapters() {
+            if (currentPath.length <= 1) {
+                showHomeScreen();
+                return;
+            }
+            openNode(currentPath.slice(0, -1));
+        }
+
+        function backOneLevel() {
+            if (currentPath.length <= 1) {
+                showHomeScreen();
+                return;
+            }
+            openNode(currentPath.slice(0, -1));
+        }
+
+        function showHomeScreen() {
+            currentPath = [];
+            ['sessionScreen', 'correctionScreen', 'chapterScreen', 'qcmScreen', 'statsScreen'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById('homeScreen').classList.remove('hidden');
+            displaySubjects();
+            renderHomeStats();
+        }
+
+        function countLeafFiles(node) {
+            if (isLeaf(node)) return node.reduce((acc, u) => acc + unitQuestionCount(u), 0);
+            return Object.values(node).reduce((acc, child) => acc + countLeafFiles(child), 0);
+        }
+
+        function displaySubjects() {
+            currentPath = [];
+            const container = document.getElementById('subjectsList');
+            container.innerHTML = '';
+
+            Object.entries(data).forEach(([key, node]) => {
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'list-group-item list-group-item-action d-flex justify-content-between align-items-center';
+                item.innerHTML = `
+                    <div><i class="fa-solid fa-book me-2"></i><strong>${escapeHTML(key)}</strong></div>
+                    <span class="badge bg-primary rounded-pill">${countLeafFiles(node)}</span>
+                `;
+                item.onclick = () => openNode([key]);
+                container.appendChild(item);
+            });
+        }
+
+        function openNode(path) {
+            currentPath = path;
+            const node = getNode(path);
+
+            if (isLeaf(node)) {
+                document.getElementById('homeScreen').classList.add('hidden');
+                document.getElementById('chapterScreen').classList.add('hidden');
+                document.getElementById('qcmScreen').classList.remove('hidden');
+                document.getElementById('sessionChapterTitle').textContent = path.join(' > ');
+                return;
+            }
+
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('qcmScreen').classList.add('hidden');
+            document.getElementById('chapterScreen').classList.remove('hidden');
+            document.getElementById('currentSubjectTitle').textContent = path[path.length - 1];
+
+            renderBreadcrumb(path);
+
+            const list = document.getElementById('chaptersList');
+            list.innerHTML = '';
+            Object.entries(node).forEach(([key, child]) => {
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'list-group-item list-group-item-action d-flex justify-content-between align-items-center';
+                const badge = countLeafFiles(child);
+                item.innerHTML = `
+                    <div><i class="fa-solid fa-book me-2"></i><strong>${escapeHTML(key)}</strong></div>
+                    <span class="badge bg-secondary rounded-pill">${badge}</span>
+                `;
+                item.onclick = () => openNode([...path, key]);
+                list.appendChild(item);
+            });
+        }
+
+        function renderBreadcrumb(path) {
+            const breadcrumb = document.getElementById('breadcrumb');
+            breadcrumb.innerHTML = `<span onclick="showHomeScreen()">Accueil</span>` + path.map((part, idx) => {
+                const isLast = idx === path.length - 1;
+                const subPath = path.slice(0, idx + 1);
+                return isLast
+                    ? ` / ${escapeHTML(part)}`
+                    : ` / <span onclick='openNode(${JSON.stringify(subPath)})'>${escapeHTML(part)}</span>`;
+            }).join('');
+        }
+
+        function renderHomeStats() {
+            const stats = computeGlobalStats();
+            const badge = document.getElementById('homeStatsBadge');
+            if (!stats) {
+                badge.classList.add('hidden');
+                badge.textContent = '';
+                return;
+            }
+            badge.textContent = stats.successRate + '%';
+            badge.classList.remove('hidden');
+        }
+
+        function openStatsScreen() {
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('statsScreen').classList.remove('hidden');
+            if (typeof loadStatistics === 'function') loadStatistics();
+        }
+
+        function closeStatsScreen() {
+            showHomeScreen();
+        }
+
+        // =============================================
+        // LANCEMENT
+        // =============================================
+        loadAllQCM();
+    </script>
+
+<script>
+// ===== CODE POUR LA PAGE STATISTIQUES UNIQUEMENT =====
+if (document.getElementById('statsScreen')) {
+// ===== VARIABLES GLOBALES =====
+let allQCMData = [];
+let charts = {};
+
+// ===== INITIALISATION =====
+// Rafraîchissement automatique, uniquement quand l'écran des stats est visible
+setInterval(() => {
+    const screen = document.getElementById('statsScreen');
+    const toggle = document.getElementById('autoRefreshStats');
+    if (screen && !screen.classList.contains('hidden') && toggle && toggle.checked) loadStatistics();
+}, 30000);
+
+// ===== CHARGEMENT DES DONNÉES =====
+// Les QCM sont déjà chargés par l'application (arbre "data" issu de config.json) :
+// on les parcourt au lieu de relire les fichiers, et les tentatives viennent du
+// localStorage (loadCloudData y fusionne déjà les tentatives du cloud).
+// La "matière" = le niveau juste avant le fichier ; la "catégorie" = le niveau
+// racine, uniquement quand il y a imbrication.
+function collectQcmsFromTree(node, path, results) {
+    if (Array.isArray(node)) {
+        const matiere = path.length >= 2 ? path[path.length - 2] : path[0];
+        const categorie = path.length > 2 ? path[0] : null;
+        node.forEach(u => {
+            const questions = u.kind === 'dossier' ? u.questions : [u];
+            questions.forEach(q => results.push({
+                ...q,
+                subject: matiere,
+                category: categorie,
+                chapter: path[path.length - 1]
+            }));
+        });
+    } else {
+        for (const key in node) collectQcmsFromTree(node[key], [...path, key], results);
+    }
+}
+
+function loadAllQCMData() {
+    const rawQcms = [];
+    for (const rootKey in data) collectQcmsFromTree(data[rootKey], [rootKey], rawQcms);
+
+    const attemptsByQcm = {};
+    getAttemptsLog().forEach(a => {
+        (attemptsByQcm[a.qcmId] = attemptsByQcm[a.qcmId] || []).push(a);
+    });
+
+    return rawQcms.map(qcm => {
+        const qcmAttempts = attemptsByQcm[qcm.id] || [];
+
+        const timesSeen = qcmAttempts.length;
+        const successCount = qcmAttempts.filter(a => a.correct).length;
+        const successRate = timesSeen > 0 ? (successCount / timesSeen) : 0;
+        const totalTime = qcmAttempts.reduce((sum, a) => sum + (a.durationSeconds || 0), 0);
+        const averageTime = timesSeen > 0 ? (totalTime / timesSeen) : 0;
+
+        const times = qcmAttempts
+            .map(a => new Date(a.date).getTime())
+            .filter(t => !isNaN(t));
+        const lastSeen = times.length > 0 ? new Date(Math.max(...times)) : null;
+        const firstSeen = times.length > 0 ? new Date(Math.min(...times)) : null;
+
+        return { ...qcm, timesSeen, successRate, averageTime, lastSeen, firstSeen };
+    });
+}
+
+// ===== CHARGEMENT DES STATISTIQUES =====
+function loadStatistics() {
+    allQCMData = loadAllQCMData();
+    populateSubjectFilter();
+    const subjectFilter = document.getElementById('statsSubjectFilter') ? document.getElementById('statsSubjectFilter').value : 'all';
+    const periodFilter = document.getElementById('statsPeriodFilter') ? document.getElementById('statsPeriodFilter').value : 'all';
+
+    // Filtrer les données
+    let filteredData = [...allQCMData];
+
+    if (subjectFilter !== 'all') {
+        filteredData = filteredData.filter(qcm => qcm.subject === subjectFilter);
+    }
+
+    if (periodFilter !== 'all') {
+        const days = parseInt(periodFilter);
+        const cutoffDate = new Date();
+        cutoffDate.setDate(cutoffDate.getDate() - days);
+
+        filteredData = filteredData.filter(qcm => {
+            if (!qcm.lastSeen) return false;
+            const lastSeenDate = qcm.lastSeen.toDate ? qcm.lastSeen.toDate() : new Date(qcm.lastSeen);
+            return lastSeenDate >= cutoffDate;
+        });
+    }
+
+    // Calculer les statistiques globales
+    const globalStats = calculateGlobalStats(filteredData);
+    updateGlobalStatsUI(globalStats);
+
+    // Calculer les statistiques par matière
+    const subjectStats = calculateSubjectStats(filteredData);
+    updateSubjectStatsUI(subjectStats);
+
+    // Mettre à jour les graphiques
+    updateCharts(subjectStats, filteredData);
+}
+
+// ===== CALCUL DES STATISTIQUES GLOBALES =====
+function calculateGlobalStats(data) {
+    const totalQCM = data.length;
+    const seenQCM = data.filter(qcm => qcm.timesSeen > 0).length;
+    const successQCM = data.filter(qcm => (qcm.successRate || 0) >= 0.7).length; // 70% de réussite
+    const totalTours = data.reduce((sum, qcm) => sum + (qcm.timesSeen || 0), 0);
+    const avgTours = totalQCM > 0 ? (totalTours / totalQCM).toFixed(1) : 0;
+    const totalTime = data.reduce((sum, qcm) => sum + (qcm.averageTime || 0), 0);
+    const avgTime = totalQCM > 0 ? Math.round(totalTime / totalQCM) : 0;
+
+    // Estimation de fin
+    const unseenQCM = data.filter(qcm => qcm.timesSeen === 0).length;
+    const dailyRate = calculateDailyRate(data);
+    const estimatedEndDate = dailyRate > 0 ? calculateEstimatedEndDate(unseenQCM, dailyRate) : null;
+
+    return {
+        totalQCM,
+        seenQCM,
+        successQCM,
+        avgTours,
+        avgTime,
+        unseenQCM,
+        dailyRate,
+        estimatedEndDate,
+        globalProgress: totalQCM > 0 ? (seenQCM / totalQCM * 100) : 0
+    };
+}
+
+// ===== CALCUL DES STATISTIQUES PAR MATIÈRE =====
+function calculateSubjectStats(data) {
+    const subjects = [...new Set(data.map(qcm => qcm.subject))];
+    return subjects.map(subject => {
+        const subjectData = data.filter(qcm => qcm.subject === subject);
+        const totalQCM = subjectData.length;
+        const seenQCM = subjectData.filter(qcm => qcm.timesSeen > 0).length;
+        const successQCM = subjectData.filter(qcm => (qcm.successRate || 0) >= 0.7).length;
+        const totalTours = subjectData.reduce((sum, qcm) => sum + (qcm.timesSeen || 0), 0);
+        const avgTours = totalQCM > 0 ? (totalTours / totalQCM).toFixed(1) : 0;
+        const totalTime = subjectData.reduce((sum, qcm) => sum + (qcm.averageTime || 0), 0);
+        const avgTime = totalQCM > 0 ? Math.round(totalTime / totalQCM) : 0;
+        const progress = totalQCM > 0 ? (seenQCM / totalQCM * 100).toFixed(1) : 0;
+
+        // Estimation de fin pour cette matière
+        const unseenQCM = subjectData.filter(qcm => qcm.timesSeen === 0).length;
+        const dailyRate = calculateDailyRate(subjectData);
+        const estimatedEndDate = dailyRate > 0 ? calculateEstimatedEndDate(unseenQCM, dailyRate) : null;
+
+        return {
+            subject,
+            totalQCM,
+            seenQCM,
+            successQCM,
+            avgTours,
+            avgTime,
+            progress,
+            estimatedEndDate
+        };
+    });
+}
+
+// ===== CALCUL DU RYTHME QUOTIDIEN =====
+function calculateDailyRate(data) {
+    if (data.length === 0) return 0;
+
+    const now = new Date();
+    const firstSeenDates = data
+        .filter(qcm => qcm.firstSeen)
+        .map(qcm => {
+            const date = qcm.firstSeen.toDate ? qcm.firstSeen.toDate() : new Date(qcm.firstSeen);
+            return date;
+        })
+        .filter(date => !isNaN(date.getTime()));
+
+    if (firstSeenDates.length === 0) return 0;
+
+    const oldestDate = new Date(Math.min.apply(null, firstSeenDates));
+    const daysActive = (now - oldestDate) / (1000 * 60 * 60 * 24);
+
+    const totalSeen = data.filter(qcm => qcm.timesSeen > 0).length;
+    return daysActive > 0 ? totalSeen / daysActive : 0;
+}
+
+// ===== CALCUL DE LA DATE ESTIMÉE DE FIN =====
+function calculateEstimatedEndDate(remainingQCM, dailyRate) {
+    if (dailyRate === 0) return null;
+
+    const daysNeeded = remainingQCM / dailyRate;
+    const endDate = new Date();
+    endDate.setDate(endDate.getDate() + Math.ceil(daysNeeded));
+
+    return endDate.toLocaleDateString('fr-FR');
+}
+
+// ===== MISE À JOUR DE L'UI =====
+function updateGlobalStatsUI(stats) {
+    const totalQCMEl = document.getElementById('totalQCM');
+    const successQCMEl = document.getElementById('successQCM');
+    const avgToursEl = document.getElementById('avgTours');
+    const avgTimeEl = document.getElementById('avgTime');
+    const currentPaceEl = document.getElementById('currentPace');
+    const remainingQCMEl = document.getElementById('remainingQCM');
+    const estimatedEndDateEl = document.getElementById('estimatedEndDate');
+    const globalProgressBarEl = document.getElementById('globalProgressBar');
+
+    if (totalQCMEl) totalQCMEl.textContent = stats.totalQCM;
+    if (successQCMEl) successQCMEl.textContent = stats.successQCM;
+    if (avgToursEl) avgToursEl.textContent = stats.avgTours;
+    if (avgTimeEl) avgTimeEl.textContent = `${stats.avgTime}s`;
+    if (currentPaceEl) currentPaceEl.textContent = `${stats.dailyRate.toFixed(1)} QCM/jour`;
+    if (remainingQCMEl) remainingQCMEl.textContent = stats.unseenQCM;
+    if (estimatedEndDateEl) estimatedEndDateEl.textContent = stats.estimatedEndDate || "N/A";
+    if (globalProgressBarEl) {
+        globalProgressBarEl.style.width = `${stats.globalProgress}%`;
+        globalProgressBarEl.textContent = `${stats.globalProgress.toFixed(1)}%`;
+    }
+}
+
+// ===== MISE À JOUR DU TABLEAU PAR MATIÈRE =====
+function updateSubjectStatsUI(subjectStats) {
+    const tableBody = document.getElementById('subjectStatsTable');
+    if (!tableBody) return;
+
+    tableBody.innerHTML = '';
+
+    subjectStats.forEach(stat => {
+        const row = document.createElement('tr');
+
+        row.innerHTML = `
+            <td>${stat.subject || 'N/A'}</td>
+            <td>${stat.totalQCM || 0}</td>
+            <td>${stat.seenQCM || 0}</td>
+            <td>${stat.successQCM || 0}</td>
+            <td>${stat.avgTours || 0}</td>
+            <td>${stat.avgTime || 0}s</td>
+            <td>
+                <div class="progress" style="height: 20px; width: 100px;">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: ${stat.progress || 0}%">
+                        ${stat.progress || 0}%
+                    </div>
+                </div>
+            </td>
+            <td>${stat.estimatedEndDate || 'N/A'}</td>
+        `;
+
+        tableBody.appendChild(row);
+    });
+}
+
+// ===== REMPLISSAGE DU FILTRE MATIÈRE =====
+function populateSubjectFilter() {
+    const subjectFilter = document.getElementById('statsSubjectFilter');
+    if (!subjectFilter) return;
+
+    // Regrouper les matières par catégorie (quand il y en a une), pour garder
+    // la hiérarchie du config.json visible dans le sélecteur.
+    const byCategory = new Map(); // categorie|null -> Set(matieres)
+    allQCMData.forEach(qcm => {
+        const cat = qcm.category || null;
+        if (!byCategory.has(cat)) byCategory.set(cat, new Set());
+        byCategory.get(cat).add(qcm.subject);
+    });
+
+    const previousValue = subjectFilter.value;
+    subjectFilter.innerHTML = '<option value="all">Toutes les matières</option>';
+
+    // Matières sans catégorie (ex: Pharmacologie) directement à la racine
+    if (byCategory.has(null)) {
+        [...byCategory.get(null)].sort().forEach(subject => {
+            const option = document.createElement('option');
+            option.value = subject;
+            option.textContent = subject;
+            subjectFilter.appendChild(option);
+        });
+    }
+
+    // Matières regroupées sous leur catégorie
+    [...byCategory.keys()].filter(cat => cat !== null).sort().forEach(cat => {
+        const optgroup = document.createElement('optgroup');
+        optgroup.label = cat;
+        [...byCategory.get(cat)].sort().forEach(subject => {
+            const option = document.createElement('option');
+            option.value = subject;
+            option.textContent = subject;
+            optgroup.appendChild(option);
+        });
+        subjectFilter.appendChild(optgroup);
+    });
+
+    if ([...subjectFilter.options].some(o => o.value === previousValue)) subjectFilter.value = previousValue;
+}
+
+// ===== MISE À JOUR DES GRAPHIQUES =====
+function updateCharts(subjectStats, filteredData) {
+    // Détruire les anciens graphiques
+    Object.values(charts).forEach(chart => {
+        if (chart) chart.destroy();
+    });
+
+    const progressCtx = document.getElementById('progressChart');
+    const heatmapCtx = document.getElementById('heatmapChart');
+    const timeCtx = document.getElementById('timeChart');
+    const toursCtx = document.getElementById('toursChart');
+
+    if (!progressCtx || !heatmapCtx || !timeCtx || !toursCtx) return;
+
+    // 1. Graphique de progression par matière
+    charts.progress = new Chart(progressCtx, {
+        type: 'bar',
+        data: {
+            labels: subjectStats.map(s => s.subject || 'N/A'),
+            datasets: [{
+                label: 'Progression (%)',
+                data: subjectStats.map(s => s.progress || 0),
+                backgroundColor: 'rgba(17, 119, 209, 0.7)',
+                borderColor: 'rgba(17, 119, 209, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+
+    // 2. Heatmap des QCM (exemple simplifié : QCM vus vs non vus)
+    const seenCount = filteredData.filter(q => (q.timesSeen || 0) > 0).length;
+    const notSeenCount = filteredData.length - seenCount;
+
+    charts.heatmap = new Chart(heatmapCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['QCM Vus', 'QCM Non Vus'],
+            datasets: [{
+                data: [seenCount, notSeenCount],
+                backgroundColor: [
+                    'rgba(40, 167, 69, 0.7)',
+                    'rgba(220, 53, 69, 0.7)'
+                ],
+                borderColor: [
+                    'rgba(40, 167, 69, 1)',
+                    'rgba(220, 53, 69, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'top',
+                }
+            }
+        }
+    });
+
+    // 3. Graphique du temps moyen par matière
+    charts.time = new Chart(timeCtx, {
+        type: 'bar',
+        data: {
+            labels: subjectStats.map(s => s.subject || 'N/A'),
+            datasets: [{
+                label: 'Temps moyen (s)',
+                data: subjectStats.map(s => s.avgTime || 0),
+                backgroundColor: 'rgba(255, 193, 7, 0.7)',
+                borderColor: 'rgba(255, 193, 7, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+
+    // 4. Graphique des tours par matière
+    charts.tours = new Chart(toursCtx, {
+        type: 'line',
+        data: {
+            labels: subjectStats.map(s => s.subject || 'N/A'),
+            datasets: [{
+                label: 'Tours moyens',
+                data: subjectStats.map(s => s.avgTours || 0),
+                backgroundColor: 'rgba(17, 119, 209, 0.2)',
+                borderColor: 'rgba(17, 119, 209, 1)',
+                borderWidth: 2,
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+}
+window.loadStatistics = loadStatistics;
+}
+</script>
+</body>
+</html>
