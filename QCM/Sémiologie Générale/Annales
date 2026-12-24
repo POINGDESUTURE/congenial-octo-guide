@@ -5,3 +5,59 @@ b. Proposition B
 $c. Proposition C
 d. Proposition D
 e. Proposition E
+
+@DP DL1
+
+Cas clinique n°1Monsieur F., 60 ans, fume depuis 30 ans 10 cigarettes par jour. Il déclare boire 5 verres de vin par jour. Son entourage trouve que depuis quelques mois, sa voix a changé. Il rapporte également des douleurs à la déglutition et une difficulté croissante à avaler. Il ne présente pas d’autres symptômes.
+
+Calculez la consommation tabagique et alcoolique (g d’alcool/jour) de Monsieur F. (une seule réponse possible)
+TYPE: QCU
+a. 15 paquet-années et 25g d’alcool/jour
+b. 10 paquet-années et 25g d’alcool/jour
+c. 15 paquet-années et 50g d’alcool/jour
+d. 30 paquet-années et 5g d’alcool/ jour
+e. 5 paquet-années et 50g d’alcool/jour
+
+Quels sont les symptômes présents chez Monsieur F. ? (Plusieurs réponses possibles)
+$a. Odynophagie
+$b. Dysphagie
+c. Dyspnée
+d. Hémoptysie
+$e. Dysphonie
+
+Vous réalisez un examen nasofibroscopique à la consultation a Monsieur F devant l’ensemble de ces symptômes. Quelles sont les structures suivantes ?
+IMG: data:image/webp;base64,UklGRuYiAABXRUJQVlA4WA...[BASE64]
+a. 1. Plancher buccal
+$b. 2. Epiglotte
+$c. 3. Corde vocale
+$d. 4. Trachée
+$e. 6. Sinus piriforme
+
+@FIN
+
+@DP DP1
+
+Vous rencontrez la jeune Juliette, 2 ans, pour asymétrie du visage depuis 2 jours. Voici sa photo :
+
+IMG: data:image/webp;base64,UklGRkIQAABXRUJQVlA4ID...[BASE64]
+
+Quels éléments de cette photo et du reste de votre examen seraient en faveur d’une paralysie faciale périphérique gauche, c’est-à-dire qu’il ne seraient pas retrouvée en cas de paralysie faciale centrale (Attention : les signes typiques de paralysies centrales et les signes à la fois présents en cas de paralysie centrale et périphérique sont donc faux) :
+IMG: data:image/webp;base64,UklGRkIQAABXRUJQVlA4ID...[BASE64]
+$a. Défaut de fermeture de l’œil gauche.
+$b. Sourcil gauche plus élevé que le droit aux pleurs
+c. Asymétrie du sourire
+$d. Signe de Charles Bell gauche
+e. Syndrome cérébelleux.
+
+Vous réalisez une otoscopie gauche qui est la suivante :Quel est votre diagnostic ?
+IMG: data:image/webp;base64,UklGRgYNAABXRUJQVlA4IP...[BASE64]
+REP: Feedback La réponse correcte est : Otite moyenne aiguë
+
+L’enfant a des difficultés à la marche et vous suspectez une labyrinthite associée qui serait à l'origine d'un déficit vestibularie gauche harmonieux. Parmi les suivants, quels signes sont compatibles avec un déficit vestibulaire gauche harmonieux?
+$a. Nystagmus droit spontané
+b. Nystagmus multidirectionnel
+$c. Déviation de la marche à gauche les yeux fermés
+$d. Déviation lente de l’œil vers la gauche
+e. Syndrome cérébelleux
+
+@FIN
